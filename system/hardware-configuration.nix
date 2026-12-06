@@ -27,7 +27,9 @@
   ];
   boot.initrd.kernelModules = [
     "dm-snapshot"
+    "cryptd"
   ];
+  boot.initrd.devices.cryptlvm.device = "/dev/disk/by-label/NIXOS_LUKS";
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
@@ -38,16 +40,11 @@
 
   fileSystems."/home" = {
     device = "/dev/disk/by-label/NIXOS_HOME";
-    fsType = "ext4";
+    fsType = "xfs";
   };
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/NIXOS_BOOT";
-    fsType = "ext4";
-  };
-
-  fileSystems."/boot/efi" = {
-    device = "/dev/disk/by-label/NIXOS_EFI";
     fsType = "vfat";
     options = [
       "fmask=0077"
@@ -61,21 +58,6 @@
       size = 16 * 1024;
     }
   ];
-
-  # fileSystems."/home/${userSettings.username}/Windows" = {
-  #     device = "/dev/disk/by-label/ACER";
-  #     fsType = "ntfs-3g";
-  #     options = [
-  #       "uid=1000"
-  #       "gid=100"
-  #       "umask=022"
-  #       "exec"
-  #       "noatime"
-  #       "nofail"
-  #       "big_writes"
-  #       "windows_names"
-  #     ];
-  #   };
 
   fileSystems."/home/${userSettings.username}/Storage" = {
     device = "/dev/disk/by-label/KINGSTON";
