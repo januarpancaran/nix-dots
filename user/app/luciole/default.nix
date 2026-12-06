@@ -46,7 +46,7 @@
 	shadow = "#191724";
 	scrim = "#000000";
 	hover = "#524f67";
-	on_hover = "#e0def4"
+	on_hover = "#e0def4";
       };
     };
   };
