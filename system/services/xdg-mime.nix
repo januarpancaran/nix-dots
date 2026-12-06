@@ -1,9 +1,9 @@
 { lib, ... }:
 let
-  brave      = "brave-origin.desktop";
-  loupe      = "org.gnome.Loupe.desktop";
-  zed        = "dev.zed.Zed.desktop";
-  papers     = "org.gnome.Papers.desktop";
+  brave = "brave-origin.desktop";
+  loupe = "org.gnome.Loupe.desktop";
+  zed = "dev.zed.Zed.desktop";
+  papers = "org.gnome.Papers.desktop";
   onlyoffice = "onlyoffice-desktopeditors.desktop";
 
   # mapTo app [ mime types ] -> { mime = [ app ]; ... }
@@ -17,18 +17,31 @@ let
   ];
 
   imageTypes = [
-    "image/jpeg" "image/png" "image/gif" "image/webp"
-    "image/svg+xml" "image/bmp" "image/tiff" "image/avif"
+    "image/jpeg"
+    "image/png"
+    "image/gif"
+    "image/webp"
+    "image/svg+xml"
+    "image/bmp"
+    "image/tiff"
+    "image/avif"
   ];
 
   textTypes = [
-    "text/plain" "text/markdown" "text/x-python" "text/x-csrc"
-    "text/x-shellscript" "application/json" "application/xml"
+    "text/plain"
+    "text/markdown"
+    "text/x-python"
+    "text/x-csrc"
+    "text/x-shellscript"
+    "application/json"
+    "application/xml"
     "application/x-yaml"
   ];
 
   readerTypes = [
-    "application/pdf" "application/epub+zip" "image/vnd.djvu"
+    "application/pdf"
+    "application/epub+zip"
+    "image/vnd.djvu"
   ];
 
   officeTypes = [
@@ -49,10 +62,13 @@ in
     enable = true;
 
     defaultApplications =
-      mapTo brave (webTypes ++ [
-        "x-scheme-handler/about"
-        "x-scheme-handler/unknown"
-      ])
+      mapTo brave (
+        webTypes
+        ++ [
+          "x-scheme-handler/about"
+          "x-scheme-handler/unknown"
+        ]
+      )
       // mapTo loupe imageTypes
       // mapTo zed textTypes
       // mapTo papers readerTypes
@@ -66,7 +82,10 @@ in
       // mapTo onlyoffice officeTypes
       // {
         # text/plain has two associations
-        "text/plain" = [ zed onlyoffice ];
+        "text/plain" = [
+          zed
+          onlyoffice
+        ];
       };
   };
 }
