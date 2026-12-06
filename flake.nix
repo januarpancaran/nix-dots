@@ -25,7 +25,7 @@
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
     };
-    
+
     # Luciole
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
@@ -173,8 +173,8 @@
         modules = [
           inputs.catppuccin.homeModules.catppuccin
           inputs.umbriel.homeModules.default
-	  inputs.luciole.homeModules.default
-	  inputs.noctalia.homeModules.default
+          inputs.luciole.homeModules.default
+          inputs.noctalia.homeModules.default
           ./profiles/personal/home.nix
         ];
       };

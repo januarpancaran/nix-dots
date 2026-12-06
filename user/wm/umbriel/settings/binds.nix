@@ -176,16 +176,16 @@
 
       # Screenshots
       "Mod+P" = {
-	action = "spawn noctalia msg screenshot-window";
-	repeat = false;
+        action = "spawn noctalia msg screenshot-window";
+        repeat = false;
       };
       "Mod+Shift+P" = {
-	action = "spawn noctalia msg screenshot-fullscreen";
-	repeat = false;
+        action = "spawn noctalia msg screenshot-fullscreen";
+        repeat = false;
       };
       "Mod+Shift+S" = {
-	action = "spawn noctalia msg screenshot-region";
-	repeat = false;
+        action = "spawn noctalia msg screenshot-region";
+        repeat = false;
       };
 
       "Mod+Escape" = {

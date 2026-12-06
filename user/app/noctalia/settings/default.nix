@@ -6,8 +6,8 @@
       source = "builtin";
       builtin = "Rosé Pine";
       templates = {
-	enable_builtin_templates = true;
-	builtins_ids = [ "luciole" ];
+        enable_builtin_templates = true;
+        builtins_ids = [ "luciole" ];
       };
     };
 
@@ -57,18 +57,18 @@
       polkit_agent = true;
       panel = {
         launcher_placement = "attached";
-	polkit_placement = "attached";
-	polkit_position = "center";
+        polkit_placement = "attached";
+        polkit_position = "center";
       };
       screenshot = {
-	save_to_file = true;
-	directory = "/home/${userSettings.username}/Pictures/Screenshots";
-	filename_pattern = "Screenshot_%Y%m%d_%H%M%S";
-	format = "png";
-	append_mode_suffix = false;
-	copy_to_clipboard = true;
-	freeze_screen = true;
-	remember_last_region = true;
+        save_to_file = true;
+        directory = "/home/${userSettings.username}/Pictures/Screenshots";
+        filename_pattern = "Screenshot_%Y%m%d_%H%M%S";
+        format = "png";
+        append_mode_suffix = false;
+        copy_to_clipboard = true;
+        freeze_screen = true;
+        remember_last_region = true;
       };
     };
 
