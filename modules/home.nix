@@ -27,6 +27,10 @@
     profiles = [ "personal" ];
   }
   {
+    path = ../user/app/dxvk;
+    profiles = [ "personal" ];
+  }
+  {
     path = ../user/app/git;
     profiles = [
       "personal"
