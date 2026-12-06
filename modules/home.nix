@@ -34,6 +34,10 @@
     ];
   }
   {
+    path = ../user/app/luciole;
+    profiles = [ "personal" ];
+  }
+  {
     path = ../user/app/mpv;
     profiles = [ "personal" ];
   }

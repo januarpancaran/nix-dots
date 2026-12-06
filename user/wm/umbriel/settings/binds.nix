@@ -20,7 +20,7 @@
         repeat = false;
       };
       "Mod+E" = {
-        action = "spawn nautilus";
+        action = "spawn luciole";
         repeat = false;
       };
       "Mod+C" = {
@@ -32,7 +32,7 @@
         repeat = false;
       };
       "Mod+Semicolon" = {
-        action = "spawn env -u DISPLAY spotify --enable-wayland-ime";
+        action = "spawn spotify";
         repeat = false;
       };
       "Mod+D" = {
@@ -175,17 +175,17 @@
       };
 
       # Screenshots
-      "Mod+Shift+S" = {
-        action = ''spawn sh -c 'file="$HOME/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png"; mkdir -p "$HOME/Pictures/Screenshots" && grim -g "$(slurp)" "$file" && cat "$file" | wl-copy && notify-send "Screenshot saved & copied" "$file" || notify-send -u critical "Screenshot failed" "Region capture was cancelled or failed"' '';
-        repeat = false;
+      "Mod+P" = {
+	action = "spawn noctalia msg screenshot-window";
+	repeat = false;
       };
       "Mod+Shift+P" = {
-        action = ''spawn sh -c 'output=$(umbriel outputs | awk "/^[a-zA-Z0-9_-]+ / {name=\$1} /Focused: yes/ {print name}"); file="$HOME/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png"; mkdir -p "$HOME/Pictures/Screenshots" && grim ''${output:+-o "$output"} "$file" && cat "$file" | wl-copy && notify-send "Screenshot saved & copied" "$file" || notify-send -u critical "Screenshot failed" "Could not capture $output"' '';
-        repeat = false;
+	action = "spawn noctalia msg screenshot-fullscreen";
+	repeat = false;
       };
-      "Mod+P" = {
-        action = ''spawn sh -c 'geom=$(umbriel focused-window | sed -E "s/.*\[.* ([0-9]+)x([0-9]+)\+?(-?[0-9]+)\+?(-?[0-9]+)\].*/\3,\4 \1x\2/"); file="$HOME/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png"; mkdir -p "$HOME/Pictures/Screenshots" && grim -g "$geom" "$file" && cat "$file" | wl-copy && notify-send "Screenshot saved & copied" "$file" || notify-send -u critical "Screenshot failed" "Could not capture active window"' '';
-        repeat = false;
+      "Mod+Shift+S" = {
+	action = "spawn noctalia msg screenshot-region";
+	repeat = false;
       };
 
       "Mod+Escape" = {

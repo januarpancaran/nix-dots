@@ -14,14 +14,6 @@
         default_floating = true;
       }
       {
-        match.app_id = "^dev.noctalia.Noctalia$";
-        default_floating = true;
-        default_floating_size_px = {
-          width = 1020;
-          height = 900;
-        };
-      }
-      {
         match.app_id = "^dev.noctalia.UmbrielSharePicker$";
         default_floating = true;
         default_floating_size_px = {

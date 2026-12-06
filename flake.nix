@@ -23,8 +23,17 @@
 
     # Umbriel
     umbriel = {
-      url = "github:noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/umbriel/cachix";
+    };
+    
+    # Luciole
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+    };
+
+    # Noctalia
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
     };
 
     # Noctalia Community Plugins
@@ -164,6 +173,8 @@
         modules = [
           inputs.catppuccin.homeModules.catppuccin
           inputs.umbriel.homeModules.default
+	  inputs.luciole.homeModules.default
+	  inputs.noctalia.homeModules.default
           ./profiles/personal/home.nix
         ];
       };
