@@ -8,10 +8,10 @@
     kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [
       "quiet"
+      "splash"
       "acpi_backlight=native"
       "i915.force_probe=46a6"
-      "mem_sleep_default=s2idle"
-      "modprobe.blacklist=iTCO_wdt"
+      "lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
     ];
 
     initrd.kernelModules = [
