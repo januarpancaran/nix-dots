@@ -24,6 +24,7 @@
       limine = {
         enable = lib.mkDefault (systemSettings.bootloader == "limine");
         efiSupport = true;
+        maxGenerations = 5;
         secureBoot.enable = true;
       };
 
