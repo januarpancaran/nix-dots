@@ -7,7 +7,7 @@
       builtin = "Rosé Pine";
       templates = {
         enable_builtin_templates = true;
-        builtins_ids = [ "luciole" ];
+        builtin_ids = [ "luciole" ];
       };
     };
 
