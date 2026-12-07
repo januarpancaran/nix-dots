@@ -10,7 +10,6 @@
     [
       blanket
       brightnessctl
-      discord
       foliate
       gnome-control-center
       gnome-solanum
@@ -20,8 +19,9 @@
       papers
       spotify
       telegram-desktop
-      zotero
+      vesktop
       zoom-us
+      zotero
     ]
     ++ lib.optionals userSettings.enableProgrammingPkgs [
       dbeaver-bin
