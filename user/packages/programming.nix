@@ -16,7 +16,9 @@ let
     '';
 
   bun = withNixLd "bun" pkgs.bun "bun";
+  cargo = withNixLd "cargo" pkgs.cargo "cargo";
   dotnet = withNixLd "dotnet" pkgs.dotnet-sdk_10 "dotnet";
+  go = withNixLd "go" pkgs.go "go";
   java = withNixLd "java" pkgs.jetbrains.jdk "java";
   javac = withNixLd "javac" pkgs.jetbrains.jdk "javac";
   jar = withNixLd "jar" pkgs.jetbrains.jdk "jar";
@@ -28,6 +30,7 @@ let
   python3 = withNixLd "python3" pkgs.python3 "python3";
   ruby = withNixLd "ruby" pkgs.ruby_4_0 "ruby";
   gem = withNixLd "gem" pkgs.ruby_4_0 "gem";
+  rustc = withNixLd "rustc" pkgs.rustc "rustc";
 in
 {
   home.packages = lib.optionals userSettings.enableProgrammingPkgs (
