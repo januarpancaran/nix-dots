@@ -17,6 +17,11 @@ lib.mkIf systemSettings.enableGaming {
           gamemode
         ];
     };
+    extraCompatPackages = with pkgs; [
+      dwproton-bin
+      proton-cachyos-bin
+      proton-ge-bin
+    ];
   };
 
   programs.gamescope.enable = true;
@@ -25,7 +30,6 @@ lib.mkIf systemSettings.enableGaming {
   environment.systemPackages = with pkgs; [
     mangohud
     protontricks
-    protonplus
     (heroic.override {
       extraPkgs =
         pkgs': with pkgs'; [
