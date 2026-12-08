@@ -42,6 +42,10 @@
       zig
       zlib
     ]
+    ++ lib.optionals userSettings.enableProgrammingPkgs [
+      dbeaver-bin
+      jetbrains.idea
+    ]
     ++ lib.optionals systemSettings.enableAndroidDev [
       android-studio
       flutter
