@@ -59,7 +59,7 @@
       libSM
       libICE
       nspr
-      nss_latest
+      nss
       cups
       libcap
       SDL2
@@ -140,6 +140,15 @@
       # Appimages need fuse, e.g. https://musescore.org/fr/download/musescore-x86_64.AppImage
       fuse
       e2fsprogs
+
+      # Others
+      sane-backends
+      libglvnd
+      qtbase
+      qtsvg
+      qtdeclarative
+      qtwayland
+      pkcs11helper
     ];
   };
 }
