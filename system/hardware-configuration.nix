@@ -41,11 +41,6 @@
     fsType = "ext4";
   };
 
-  fileSystems."/home" = {
-    device = "/dev/disk/by-label/NIXOS_HOME";
-    fsType = "xfs";
-  };
-
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/NIXOS_BOOT";
     fsType = "vfat";
@@ -63,18 +58,8 @@
   ];
 
   fileSystems."/home/${userSettings.username}/Storage" = {
-    device = "/dev/disk/by-label/KINGSTON";
-    fsType = "ntfs-3g";
-    options = [
-      "uid=1000"
-      "gid=100"
-      "umask=022"
-      "exec"
-      "noatime"
-      "nofail"
-      "big_writes"
-      "windows_names"
-    ];
+    device = "/dev/disk/by-label/STORAGE";
+    fsType = "xfs";
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
