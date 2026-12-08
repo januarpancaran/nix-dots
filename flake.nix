@@ -95,7 +95,7 @@
         enableMySQL = true;
         enablePostgreSQL = true;
         enableVM = false;
-        enableAndroidDev = true;
+        enableAndroidDev = false;
       };
 
       # ── WSL settings ────────────────────────────────────────────────────────
