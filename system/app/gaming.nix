@@ -4,7 +4,7 @@
   systemSettings,
   ...
 }:
-lib.mkIf systemSettings.enableSteam {
+lib.mkIf systemSettings.enableGaming {
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;

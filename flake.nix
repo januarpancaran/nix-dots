@@ -81,7 +81,7 @@
         /**
           * Optional Features
           *
-          * enableSteam: Install steam
+          * enableSteam: Gaming Packages Setup
           * enableContainers: Install containers using podman
           * enableFlatpak: Install and setup flatpak
           * enableMySQL: Install MySQL service
@@ -89,7 +89,7 @@
           * enableVM: Install Virtual Machine via qemu and virt-manager
           * enableAndroidDev: Install Android Studio + emulator runtime support
         */
-        enableSteam = true;
+        enableGaming = true;
         enableContainers = true;
         enableFlatpak = true;
         enableMySQL = true;

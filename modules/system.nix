@@ -8,6 +8,10 @@
     profiles = [ "personal" ];
   }
   {
+    path = ../system/app/gaming.nix;
+    profiles = [ "personal" ];
+  }
+  {
     path = ../system/app/nh.nix;
     profiles = [
       "personal"
@@ -20,10 +24,6 @@
       "personal"
       "wsl"
     ];
-  }
-  {
-    path = ../system/app/steam.nix;
-    profiles = [ "personal" ];
   }
   {
     path = ../system/boot/bootloader.nix;
