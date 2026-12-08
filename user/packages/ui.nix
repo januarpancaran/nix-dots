@@ -22,5 +22,5 @@
       vesktop
       zoom-us
       zotero
-    ]
+    ];
 }
