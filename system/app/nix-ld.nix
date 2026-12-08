@@ -3,8 +3,6 @@
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      # Use gcc16 for GLIBCXX_3.4.35+ support (required by Hyprland)
-      gcc16.cc.lib
       # List by default
       zlib
       zstd
@@ -146,18 +144,4 @@
       gamemode.lib
     ];
   };
-
-  # Ensure tools that only read LD_LIBRARY_PATH
-  # get the same runtime libraries provided by nix-ld.
-  programs.bash.interactiveShellInit = lib.mkAfter ''
-    if [ -n "$NIX_LD_LIBRARY_PATH" ]; then
-      export LD_LIBRARY_PATH="$NIX_LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    fi
-  '';
-
-  programs.zsh.interactiveShellInit = lib.mkAfter ''
-    if [ -n "$NIX_LD_LIBRARY_PATH" ]; then
-      export LD_LIBRARY_PATH="$NIX_LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    fi
-  '';
 }
