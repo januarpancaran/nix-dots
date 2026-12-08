@@ -11,10 +11,11 @@ lib.mkIf systemSettings.enableGaming {
     dedicatedServer.openFirewall = true;
     gamescopeSession.enable = true;
     package = pkgs.steam.override {
-      extraPkgs = pkgs': with pkgs'; [
-        gamescope
-        gamemode
-      ];
+      extraPkgs =
+        pkgs': with pkgs'; [
+          gamescope
+          gamemode
+        ];
     };
   };
 
@@ -26,10 +27,11 @@ lib.mkIf systemSettings.enableGaming {
     protontricks
     protonplus
     (heroic.override {
-      extraPkgs = pkgs': with pkgs'; [
-        gamescope
-        gamemode
-      ];
+      extraPkgs =
+        pkgs': with pkgs'; [
+          gamescope
+          gamemode
+        ];
     })
   ];
 }
