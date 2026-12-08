@@ -10,6 +10,12 @@ lib.mkIf systemSettings.enableSteam {
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     gamescopeSession.enable = true;
+    package = pkgs.steam.override {
+      extraPkgs = pkgs': with pkgs'; [
+        gamescope
+        gamemode
+      ];
+    };
   };
 
   programs.gamescope.enable = true;
@@ -19,5 +25,11 @@ lib.mkIf systemSettings.enableSteam {
     mangohud
     protontricks
     protonplus
+    (heroic.override {
+      extraPkgs = pkgs': with pkgs'; [
+        gamescope
+        gamemode
+      ];
+    })
   ];
 }
