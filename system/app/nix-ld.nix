@@ -144,10 +144,14 @@
       # Others
       sane-backends
       libglvnd
-      qtbase
-      qtsvg
-      qtdeclarative
-      qtwayland
+      qt6.qtbase
+      qt5.qtbase
+      qt6.qtsvg
+      qt5.qtsvg
+      qt6.qtdeclarative
+      qt5.qtdeclarative
+      qt6.qtwayland
+      qt5.qtwayland
       pkcs11helper
     ];
   };
