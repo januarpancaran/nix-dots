@@ -20,5 +20,9 @@
     vesktop
     zoom-us
     zotero
+  ]
+  ++ lib.optionals userSettings.enableProgrammingPkgs [
+    dbeaver-bin
+    jetbrains.idea
   ];
 }
