@@ -38,6 +38,10 @@
     ];
   }
   {
+    path = ../user/app/heroic;
+    profiles = [ "personal" ];
+  }
+  {
     path = ../user/app/luciole;
     profiles = [ "personal" ];
   }
@@ -62,10 +66,6 @@
   }
   {
     path = ../user/app/onlyoffice;
-    profiles = [ "personal" ];
-  }
-  {
-    path = ../user/app/proton;
     profiles = [ "personal" ];
   }
   {
