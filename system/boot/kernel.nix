@@ -11,7 +11,6 @@
       "splash"
       "acpi_backlight=native"
       "i915.force_probe=46a6"
-      "lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
     ];
 
     initrd.kernelModules = [
