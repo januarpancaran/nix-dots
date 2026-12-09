@@ -10,6 +10,7 @@
     [
       blanket
       brightnessctl
+      discord
       foliate
       gnome-control-center
       gnome-solanum
@@ -19,7 +20,6 @@
       papers
       spotify
       telegram-desktop
-      vesktop
       zoom-us
       zotero
     ]

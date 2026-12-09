@@ -36,7 +36,7 @@
         repeat = false;
       };
       "Mod+D" = {
-        action = "spawn vesktop";
+        action = "spawn discord";
         repeat = false;
       };
 
