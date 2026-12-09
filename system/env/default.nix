@@ -42,7 +42,7 @@ in
   // lib.optionalAttrs (chromeExecutable != null) {
     CHROME_EXECUTABLE = chromeExecutable;
   }
-  // lib.optionalAttrs (systemSettings.enableSteam or false) {
+  // lib.optionalAttrs (systemSettings.enableGaming or false) {
     # Keep NVIDIA's shader cache from evicting compiled shaders in large games.
     "__GL_SHADER_DISK_CACHE_SIZE" = "12000000000";
   };
