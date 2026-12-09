@@ -9,10 +9,9 @@ let
 in
 lib.mkIf systemSettings.enableGaming {
   # Heroic scans this directory for Proton versions.
-  home.file = builtins.listToAttrs (
-    map (p: {
-      name = ".config/heroic/tools/proton/${p.name}";
-      value.source = p.steamcompattool;
-    }) protons
+  xdg.configFile = builtins.listToAttrs (
+    map  (
+      p: lib.nameValuePair "heroic/tools/proton/${lib.getName p}" { source = p.steamcompattool; }
+    ) protons
   );
 }
