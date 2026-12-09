@@ -17,11 +17,7 @@ lib.mkIf systemSettings.enableGaming {
           gamemode
         ];
     };
-    extraCompatPackages = with pkgs; [
-      dwproton-bin
-      proton-cachyos-bin
-      proton-ge-bin
-    ];
+    extraCompatPackages = import ../../lib/protons.nix pkgs;
   };
 
   programs.gamescope.enable = true;

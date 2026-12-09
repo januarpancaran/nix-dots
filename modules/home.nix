@@ -65,6 +65,10 @@
     profiles = [ "personal" ];
   }
   {
+    path = ../user/app/proton;
+    profiles = [ "personal" ];
+  }
+  {
     path = ../user/app/terminal/ghostty.nix;
     profiles = [ "personal" ];
   }
