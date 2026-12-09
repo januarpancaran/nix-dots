@@ -75,11 +75,11 @@ in
       zig
       zlib
     ]
-    ++ lib.optionals userSettings.enableProgrammingPkgs [
+    ++ lib.optionals (userSettings.enableProgrammingPkgs or false) [
       dbeaver-bin
       jetbrains.idea
     ]
-    ++ lib.optionals systemSettings.enableAndroidDev [
+    ++ lib.optionals (systemSettings.enableAndroidDev or false) [
       android-studio
       flutter
     ]
