@@ -4,6 +4,7 @@
 
   services.tlp = {
     enable = true;
+    pd.enable = true;
 
     settings = {
       TLP_ENABLE = 1;
