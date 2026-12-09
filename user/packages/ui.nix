@@ -25,6 +25,6 @@
     ]
     ++ lib.optionals userSettings.enableProgrammingPkgs [
       dbeaver-bin
-      jetbrains.idea
+      intellij-idea
     ];
 }
