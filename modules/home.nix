@@ -31,6 +31,10 @@
     profiles = [ "personal" ];
   }
   {
+    path = ../user/app/game-performance.nix;
+    profiles = [ "personal" ];
+  }
+  {
     path = ../user/app/git;
     profiles = [
       "personal"
