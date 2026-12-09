@@ -6,7 +6,7 @@
   * that provide a `steamcompattool` output.
   *
   *   system/app/gaming.nix     -> programs.steam.extraCompatPackages
-  *   user/app/proton/default.nix -> ~/.config/heroic/tools/proton/*
+  *   user/app/heroic/default.nix -> ~/.config/heroic/tools/proton/*
   *
   * Add or remove a Proton here and both pick it up on the next rebuild.
 */
