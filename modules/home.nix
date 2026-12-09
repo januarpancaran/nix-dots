@@ -31,7 +31,7 @@
     profiles = [ "personal" ];
   }
   {
-    path = ../user/app/game-performance.nix;
+    path = ../user/app/game-performance;
     profiles = [ "personal" ];
   }
   {
