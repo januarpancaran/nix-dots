@@ -1,15 +1,6 @@
 { pkgs, ... }:
 let
-  elainaCursorTheme = pkgs.stdenvNoCC.mkDerivation {
-    pname = "elaina-cursor-theme";
-    version = "1.0";
-    src = ./cursors/elaina;
-    dontBuild = true;
-    installPhase = ''
-      install -dm755 $out/share/icons/Elaina
-      cp -r ./* $out/share/icons/Elaina/
-    '';
-  };
+  elainaCursorTheme = pkgs.callPackage ../lib/elainaCursorTheme.nix {};
 in
 {
   home.pointerCursor = {
