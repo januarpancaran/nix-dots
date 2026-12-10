@@ -188,6 +188,26 @@
         "type": "github"
       }
     },
+    "noctalia-greeter": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796858081,
+        "narHash": "sha256-/ePxppkxm8wj6U42UBgwggWQjXVKSi901W8KixQKlQg=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
+        "rev": "ae4db8dbcc10662e5f63900b781e77905d3f5e61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia-greeter",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
@@ -197,6 +217,7 @@
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
         "noctalia-community-plugins": "noctalia-community-plugins",
+        "noctalia-greeter": "noctalia-greeter",
         "umbriel": "umbriel"
       }
     },

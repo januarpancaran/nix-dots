@@ -36,6 +36,12 @@
       url = "github:noctalia-dev/noctalia/cachix";
     };
 
+    # Noctalia Greeter
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Noctalia Community Plugins
     noctalia-community-plugins = {
       url = "github:noctalia-dev/community-plugins/main";
@@ -144,6 +150,7 @@
           inherit userSettings;
         };
         modules = [
+          inputs.noctalia-greeter.nixosModules.default
           ./profiles/personal/configuration.nix
         ];
       };

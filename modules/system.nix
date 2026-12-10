@@ -95,6 +95,10 @@
     ];
   }
   {
+    path = ../system/services/noctalia-greeter.nix;
+    profiles = [ "personal" ];
+  }
+  {
     path = ../system/services/others.nix;
     profiles = [
       "personal"
