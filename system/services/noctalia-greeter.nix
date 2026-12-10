@@ -20,7 +20,7 @@
       cursor = {
         theme = "Elaina";
         size = 32;
-        path = pkgs.callPackage ../../lib/elainaCursorTheme.nix {};
+        path = pkgs.callPackage ../../lib/elainaCursorTheme.nix { };
       };
       keyboard = {
         layout = "us";

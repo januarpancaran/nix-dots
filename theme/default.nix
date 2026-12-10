@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  elainaCursorTheme = pkgs.callPackage ../lib/elainaCursorTheme.nix {};
+  elainaCursorTheme = pkgs.callPackage ../lib/elainaCursorTheme.nix { };
 in
 {
   home.pointerCursor = {
