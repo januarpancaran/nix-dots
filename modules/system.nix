@@ -84,14 +84,6 @@
     profiles = [ "personal" ];
   }
   {
-    path = ../system/services/gdm.nix;
-    profiles = [ "personal" ];
-  }
-  {
-    path = ../system/services/gnome.nix;
-    profiles = [ "personal" ];
-  }
-  {
     path = ../system/services/gnome-keyring.nix;
     profiles = [ "personal" ];
   }
