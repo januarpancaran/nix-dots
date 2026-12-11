@@ -2,146 +2,146 @@
   {
     path = ../theme;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/app/browser/brave-origin;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/browser/firefox;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/browser/google-chrome;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/browser/librewolf;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/browser/vivaldi;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/dxvk;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/game-performance;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/git;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/app/heroic;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/luciole;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/mpv;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/mangohud;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/noctalia;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/npm;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/app/onlyoffice;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/terminal/ghostty.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/app/vim;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/app/zed-editor;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/shell/bash.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/shell/shell-utils/fastfetch.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/shell/shell-utils/starship;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/shell/shell-utils/tmux.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/shell/zsh.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/wm/umbriel;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../user/packages/cli.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/packages/programming.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../user/packages/ui.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
 ]

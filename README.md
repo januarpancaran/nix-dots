@@ -1,6 +1,6 @@
 # NixOS & Home Manager Dotfiles
 
-Modular NixOS and Home Manager configuration managed via Nix Flakes, supporting multiple profiles (**Personal Desktop** and **WSL**).
+Modular NixOS and Home Manager configuration managed via Nix Flakes, supporting multiple profiles (**Laptop** and **WSL**).
 
 ---
 
@@ -10,7 +10,7 @@ The repository supports two primary profiles:
 
 | Profile | Target Environment | 
 | :--- | :--- | 
-| `personal` | Native NixOS Desktop | 
+| `laptop` | Native NixOS Laptop | 
 | `wsl` | NixOS inside WSL2 | 
 
 ---
@@ -30,9 +30,9 @@ cd ~/.dotfiles
 
 #### Using `nixos-rebuild`
 
-* **Personal Desktop Profile:**
+* **Laptop Profile:**
   ```bash
-  sudo nixos-rebuild switch --flake .#personal
+  sudo nixos-rebuild switch --flake .#laptop
   ```
 
 * **WSL Profile:**
@@ -45,7 +45,7 @@ cd ~/.dotfiles
 If `nh` is installed, you can conveniently build and apply using:
 
 ```bash
-nh os switch -H personal
+nh os switch -H laptop
 # or for WSL:
 nh os switch -H wsl
 ```
@@ -56,9 +56,9 @@ nh os switch -H wsl
 
 #### Using `home-manager`
 
-* **Personal Profile:**
+* **Laptop Profile:**
   ```bash
-  home-manager switch --flake .#personal
+  home-manager switch --flake .#laptop
   ```
 
 * **WSL Profile:**
@@ -69,7 +69,7 @@ nh os switch -H wsl
 #### Using `nh`
 
 ```bash
-nh home switch -c personal
+nh home switch -c laptop
 # or for WSL:
 nh home switch -c wsl
 ```
@@ -83,7 +83,7 @@ nh home switch -c wsl
 All top-level settings are centralized in [`flake.nix`](file:///home/daangsangu/.dotfiles/flake.nix):
 
 * **`userSettings`**: Global user options (`username`, `gitUsername`, `gitEmail`, `defaultShell`, enabled browsers, etc.).
-* **`personalSettings`**: Options specific to the desktop profile (bootloader, GPU drivers, optional features like `enableSteam`, `enableAndroidDev`, `enableVM`).
+* **`laptopSettings`**: Options specific to the laptop profile (bootloader, GPU drivers, optional features like `enableGaming`, `enableAndroidDev`, `enableVM`).
 * **`wslSettings`**: Options specific to the WSL profile (`enableContainers`, `enableMySQL`, `enablePostgreSQL`).
 
 ### Adding or Registering Modules
@@ -94,7 +94,7 @@ This repository uses an **Auto-Import Registry** system:
 2. Register the module in [`modules/system.nix`](file:///home/daangsangu/.dotfiles/modules/system.nix) or [`modules/home.nix`](file:///home/daangsangu/.dotfiles/modules/home.nix):
 
 ```nix
-{ path = ../system/services/my-service.nix; profiles = [ "personal" "wsl" ]; }
+{ path = ../system/services/my-service.nix; profiles = [ "laptop" "wsl" ]; }
 ```
 
 The profile's `configuration.nix` / `home.nix` will automatically load all modules registered for its profile target.

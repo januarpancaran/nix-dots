@@ -1,72 +1,72 @@
 [
   {
     path = ../system/app/android.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/app/appimage.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/app/gaming.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/app/nh.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/app/nix-ld.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/boot/bootloader.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/boot/kernel.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/env;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/fonts;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/hardware-configuration.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/hardware/bluetooth.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/hardware/intel.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/hardware/nvidia.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/inputs/fcitx5.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/security;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/security/aspnet-devcert.nix;
@@ -75,72 +75,72 @@
   {
     path = ../system/services/dbus.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/services/flatpak.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/gnome-keyring.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/mysql.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/services/noctalia-greeter.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/others.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/services/pipewire.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/podman.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/services/postgresql.nix;
     profiles = [
-      "personal"
+      "laptop"
       "wsl"
     ];
   }
   {
     path = ../system/services/tlp.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/systemd-resolved.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/vm.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/xdg-portal.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/xdg-mime.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
 ]

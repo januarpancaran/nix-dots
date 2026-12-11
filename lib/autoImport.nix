@@ -8,7 +8,7 @@
   *   imports = import ../../lib/autoImport.nix {
   *     inherit lib;
   *     registry  = ../../modules/system.nix;   # or home.nix
-  *     profile   = systemSettings.profile;     # "personal" | "wsl"
+  *     profile   = systemSettings.profile;     # "laptop" | "wsl"
   *   };
   *
   * Each entry in the registry is { path, profiles }.

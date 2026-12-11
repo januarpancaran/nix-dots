@@ -50,50 +50,48 @@
   };
 
   outputs =
-    { self, ... }@inputs:
+    inputs:
     let
-      # ── Shared user settings ────────────────────────────────────────────────
+      # Shared user settings
       userSettings = {
         username = "hayudaang";
-        defaultShell = "zsh"; # or bash
+        defaultShell = "zsh"; # or "bash"
         gitUsername = "Januar Pancaran";
         gitEmail = "januar352@gmail.com";
 
-        /**
-          * Optional Features
-          *
-          * enableBrowsers: List browsers to install, currently only "firefox", "brave-origin", "google-chrome", "librewolf" and "vivaldi" are supported
-          * defaultBrowser: Choose a default browser from the former list
-          * enableProgrammingPkgs: Install all programming packages stated in user/packages/programming.nix
+        /*
+          Optional Features:
+          - enableBrowsers: "firefox", "brave-origin", "google-chrome", "librewolf", "vivaldi"
+          - defaultBrowser: default browser from enableBrowsers
+          - enableProgrammingPkgs: install packages from user/packages/programming.nix
         */
-        enableBrowsers = [
-          "brave-origin"
-        ];
+        enableBrowsers = [ "brave-origin" ];
         defaultBrowser = "brave-origin";
         enableProgrammingPkgs = true;
       };
 
-      # ── Personal (desktop) settings ─────────────────────────────────────────
-      personalSettings = {
+      flakeDir = "/home/${userSettings.username}/.dotfiles";
+
+      # Laptop settings
+      laptopSettings = {
         system = "x86_64-linux";
         hostname = "homelaptop";
-        profile = "personal";
+        profile = "laptop";
         bootloader = "limine";
         bootloaderDevice = [ "nodev" ];
         bootloaderEfiMountPoint = "/boot";
         timeZone = "Asia/Jakarta";
-        flakeDir = "/home/" + userSettings.username + "/.dotfiles";
+        inherit flakeDir;
 
-        /**
-          * Optional Features
-          *
-          * enableSteam: Gaming Packages Setup
-          * enableContainers: Install containers using podman
-          * enableFlatpak: Install and setup flatpak
-          * enableMySQL: Install MySQL service
-          * enablePostgreSQL: Install PostgreSQL service
-          * enableVM: Install Virtual Machine via qemu and virt-manager
-          * enableAndroidDev: Install Android Studio + emulator runtime support
+        /*
+          Optional Features:
+          - enableGaming: gaming packages setup
+          - enableContainers: install containers using podman
+          - enableFlatpak: install and setup flatpak
+          - enableMySQL: install MySQL service
+          - enablePostgreSQL: install PostgreSQL service
+          - enableVM: install virtual machine via qemu and virt-manager
+          - enableAndroidDev: install Android Studio + emulator runtime support
         */
         enableGaming = true;
         enableContainers = true;
@@ -104,99 +102,80 @@
         enableAndroidDev = false;
       };
 
-      # ── WSL settings ────────────────────────────────────────────────────────
+      # WSL settings
       wslSettings = {
         system = "x86_64-linux";
         hostname = "hayudaang";
         profile = "wsl";
         timeZone = "Asia/Jakarta";
-        flakeDir = "/home/" + userSettings.username + "/.dotfiles";
+        inherit flakeDir;
 
-        /**
-          * Optional Features
-          *
-          * enableContainers: Install containers using podman
-          * enableMySQL: Install MySQL service
-          * enablePostgreSQL: Install PostgreSQL service
+        /*
+          Optional Features:
+          - enableContainers: install containers using podman
+          - enableMySQL: install MySQL service
+          - enablePostgreSQL: install PostgreSQL service
         */
         enableContainers = true;
         enableMySQL = true;
         enablePostgreSQL = true;
       };
 
-      # ── Package sets ────────────────────────────────────────────────────────
       mkPkgs =
-        system: extraOverlays:
+        system:
         import inputs.nixpkgs {
           inherit system;
           config = {
             allowUnfree = true;
             allowBroken = false;
           };
-          overlays = extraOverlays;
         };
 
-      personalPkgs = mkPkgs personalSettings.system [ ];
-      wslPkgs = mkPkgs wslSettings.system [ ];
+      mkNixosConfig =
+        systemSettings: extraModules:
+        inputs.nixpkgs.lib.nixosSystem {
+          inherit (systemSettings) system;
+          specialArgs = {
+            inherit inputs systemSettings userSettings;
+          };
+          modules = extraModules ++ [
+            ./profiles/${systemSettings.profile}/configuration.nix
+          ];
+        };
+
+      mkHomeConfig =
+        systemSettings: extraModules:
+        inputs.home-manager.lib.homeManagerConfiguration {
+          pkgs = mkPkgs systemSettings.system;
+          extraSpecialArgs = {
+            inherit inputs systemSettings userSettings;
+          };
+          modules = [
+            inputs.catppuccin.homeModules.catppuccin
+          ]
+          ++ extraModules
+          ++ [
+            ./profiles/${systemSettings.profile}/home.nix
+          ];
+        };
     in
     {
-      # ── NixOS configurations ────────────────────────────────────────────────
-
-      nixosConfigurations.personal = inputs.nixpkgs.lib.nixosSystem {
-        inherit (personalSettings) system;
-        specialArgs = {
-          inherit inputs;
-          systemSettings = personalSettings;
-          inherit userSettings;
-        };
-        modules = [
+      nixosConfigurations = {
+        laptop = mkNixosConfig laptopSettings [
           inputs.noctalia-greeter.nixosModules.default
-          ./profiles/personal/configuration.nix
         ];
-      };
-
-      nixosConfigurations.wsl = inputs.nixpkgs.lib.nixosSystem {
-        inherit (wslSettings) system;
-        specialArgs = {
-          inherit inputs;
-          systemSettings = wslSettings;
-          inherit userSettings;
-        };
-        modules = [
+        wsl = mkNixosConfig wslSettings [
           inputs.nixos-wsl.nixosModules.default
-          ./profiles/wsl/configuration.nix
         ];
       };
 
-      # ── Home Manager configurations ─────────────────────────────────────────
-
-      homeConfigurations.personal = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = personalPkgs;
-        extraSpecialArgs = {
-          inherit inputs;
-          systemSettings = personalSettings;
-          inherit userSettings;
-        };
-        modules = [
-          inputs.catppuccin.homeModules.catppuccin
+      homeConfigurations = {
+        laptop = mkHomeConfig laptopSettings [
           inputs.umbriel.homeModules.default
           inputs.luciole.homeModules.default
           inputs.noctalia.homeModules.default
-          ./profiles/personal/home.nix
         ];
-      };
-
-      homeConfigurations.wsl = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = wslPkgs;
-        extraSpecialArgs = {
-          inherit inputs;
-          systemSettings = wslSettings;
-          inherit userSettings;
-        };
-        modules = [
-          inputs.catppuccin.homeModules.catppuccin
-          ./profiles/wsl/home.nix
-        ];
+        wsl = mkHomeConfig wslSettings [ ];
       };
     };
 }
