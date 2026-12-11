@@ -54,7 +54,7 @@
     let
       # ── Shared user settings ────────────────────────────────────────────────
       userSettings = {
-        username = "yuhshi";
+        username = "hayudaang";
         defaultShell = "zsh"; # or bash
         gitUsername = "Januar Pancaran";
         gitEmail = "januar352@gmail.com";
@@ -76,7 +76,7 @@
       # ── Personal (desktop) settings ─────────────────────────────────────────
       personalSettings = {
         system = "x86_64-linux";
-        hostname = "hayudaang";
+        hostname = "homelaptop";
         profile = "personal";
         bootloader = "limine";
         bootloaderDevice = [ "nodev" ];
