@@ -6,7 +6,7 @@
       "fcitx5-remote -d -r"
       "noctalia"
       "gsettings set org.gnome.desktop.interface gtk-theme Dracula"
-      "gsettings set org.gnome.desktop.interface icon-theme Tela-nord-dark"
+      "gsettings set org.gnome.desktop.interface icon-theme Tela-circle-nord-dark"
       "gsettings set org.gnome.desktop.interface cursor-theme Elaina"
       "gsettings set org.gnome.desktop.interface color-scheme prefer-dark"
     ];

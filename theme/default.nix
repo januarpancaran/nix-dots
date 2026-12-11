@@ -26,8 +26,8 @@ in
     };
 
     iconTheme = {
-      package = pkgs.tela-icon-theme;
-      name = "Tela-nord-dark";
+      package = pkgs.tela-circle-icon-theme;
+      name = "Tela-circle-nord-dark";
     };
 
     cursorTheme = {
