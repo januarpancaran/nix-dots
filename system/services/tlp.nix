@@ -18,7 +18,7 @@
 
       NMI_WATCHDOG = 0;
 
-      MEM_SLEEP_ON_AC = "s2idle";
+      MEM_SLEEP_ON_AC = "deep";
       MEM_SLEEP_ON_BAT = "deep";
 
       SOUND_POWER_SAVE_ON_AC = 1;
