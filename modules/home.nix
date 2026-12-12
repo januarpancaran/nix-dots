@@ -84,6 +84,10 @@
     ];
   }
   {
+    path = ../user/app/xdg-user-dirs;
+    profiles = [ "laptop" ];
+  }
+  {
     path = ../user/app/zed-editor;
     profiles = [ "laptop" ];
   }
