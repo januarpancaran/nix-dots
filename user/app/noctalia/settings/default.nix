@@ -3,11 +3,11 @@
   programs.noctalia.settings = {
     theme = {
       mode = "dark";
-      source = "builtin";
-      builtin = "Rosé Pine";
+      source = "community";
+      community_palette = "Mizuki-Akiyama";
       templates = {
         enable_builtin_templates = true;
-        builtin_ids = [ "luciole" ];
+        builtin_ids = [ "ghostty" "luciole" "umbriel" ];
       };
     };
 
