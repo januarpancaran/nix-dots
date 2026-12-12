@@ -65,8 +65,8 @@
           - defaultBrowser: default browser from enableBrowsers
           - enableProgrammingPkgs: install packages from user/packages/programming.nix
         */
-        enableBrowsers = [ "brave-origin" ];
-        defaultBrowser = "brave-origin";
+        enableBrowsers = [ "firefox" ];
+        defaultBrowser = "firefox";
         enableProgrammingPkgs = true;
       };
 
