@@ -7,7 +7,11 @@
       community_palette = "Mizuki-Akiyama";
       templates = {
         enable_builtin_templates = true;
-        builtin_ids = [ "ghostty" "luciole" "umbriel" ];
+        builtin_ids = [
+          "ghostty"
+          "luciole"
+          "umbriel"
+        ];
       };
     };
 
