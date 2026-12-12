@@ -7,7 +7,7 @@
     settings = {
       font-family = "JetBrainsMono Nerd Font";
       font-size = 12;
-      theme = "Rose Pine Moon";
+      theme = "noctalia";
 
       window-decoration = false;
       confirm-close-surface = false;
