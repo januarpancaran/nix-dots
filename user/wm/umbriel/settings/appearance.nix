@@ -7,11 +7,6 @@
       corner_radius = 12;
     };
 
-    colors.border = {
-      focused = "#c4a7e7ff";
-      unfocused = "#403d52ff";
-    };
-
     layout = {
       gap = 8;
       extent_presets = [
