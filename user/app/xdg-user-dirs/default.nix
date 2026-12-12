@@ -1,6 +1,6 @@
 {
   xdg.userDirs = {
-    enable =  true;
+    enable = true;
     createDirectories = true;
     setSessionVariables = true;
   };
