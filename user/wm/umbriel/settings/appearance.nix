@@ -1,6 +1,10 @@
-{ ... }:
+{ config, ... }:
 {
   programs.umbriel.settings = {
+    include.files = [
+      "${config.xdg.configHome}/umbriel/noctalia.toml"
+    ];
+
     appearance = {
       blur.radius = 3;
       border_width = 3;
