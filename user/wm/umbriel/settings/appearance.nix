@@ -1,7 +1,7 @@
 { config, ... }:
 {
   programs.umbriel.settings = {
-    include.files = [
+    include.optional.files = [
       "${config.xdg.configHome}/umbriel/noctalia.toml"
     ];
 
