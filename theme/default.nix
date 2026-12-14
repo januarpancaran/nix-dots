@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   home.pointerCursor = {
     enable = true;
@@ -17,9 +17,11 @@
       name = "adw-gtk3";
     };
 
-    gtk4.theme = {
-      package = pkgs.adw-gtk3;
-      name = "adw-gtk3";
+    gtk4 = {
+      theme = config.gtk.theme;
+      extraCss = ''
+        @import url("noctalia.css");
+      '';
     };
 
     iconTheme = {
