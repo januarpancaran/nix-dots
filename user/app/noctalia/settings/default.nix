@@ -10,7 +10,10 @@
         enable_community_templates = true;
         builtin_ids = [
           "ghostty"
+          "gtk3"
+          "gtk4"
           "luciole"
+          "qt"
           "umbriel"
         ];
         community_ids = [

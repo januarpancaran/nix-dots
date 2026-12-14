@@ -1,11 +1,8 @@
 { pkgs, ... }:
-let
-  elainaCursorTheme = pkgs.callPackage ../lib/elainaCursorTheme.nix { };
-in
 {
   home.pointerCursor = {
     enable = true;
-    package = elainaCursorTheme;
+    package = pkgs.callPackage ../lib/elainaCursorTheme.nix { };
     name = "Elaina";
     size = 32;
     gtk.enable = true;
@@ -16,13 +13,13 @@ in
     enable = true;
 
     theme = {
-      package = pkgs.dracula-theme;
-      name = "Dracula";
+      package = pkgs.adw-gtk3;
+      name = "adw-gtk3";
     };
 
     gtk4.theme = {
-      package = pkgs.dracula-theme;
-      name = "Dracula";
+      package = pkgs.adw-gtk3;
+      name = "adw-gtk3";
     };
 
     iconTheme = {
@@ -31,13 +28,22 @@ in
     };
 
     cursorTheme = {
-      package = elainaCursorTheme;
+      package = pkgs.callPackage ../lib/elainaCursorTheme.nix { };
       name = "Elaina";
       size = 32;
     };
 
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
+  };
+
+  qt = {
+    enable = true;
+
+    platformTheme = {
+      package = pkgs.qt6Packages.qt6ct;
+      name = "qt6ct";
+    };
   };
 
   dconf.settings = {
