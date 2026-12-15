@@ -14,5 +14,8 @@
 
   wayland.windowManager.niri = {
     enable = true;
+    extraConfig = ''
+      include optional=true "noctalia.kdl"
+    '';
   };
 }
