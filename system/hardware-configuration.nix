@@ -50,16 +50,16 @@
     ];
   };
 
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 16 * 1024;
-    }
-  ];
-
   fileSystems."/home/${userSettings.username}/Storage" = {
     device = "/dev/disk/by-label/STORAGE";
     fsType = "xfs";
+  };
+
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 100;
+    priority = 100;
   };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
