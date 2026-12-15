@@ -18,7 +18,7 @@
 
     cursor = {
       xcursor-theme = "Elaina";
-      xcursor-size = 32;
+      xcursor-size = 24;
     };
   };
 }
