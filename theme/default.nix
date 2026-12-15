@@ -43,7 +43,6 @@
     enable = true;
 
     platformTheme = {
-      package = pkgs.qt6Packages.qt6ct;
       name = "qt6ct";
     };
   };
