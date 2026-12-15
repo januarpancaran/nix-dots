@@ -7,9 +7,15 @@
       "Mod+B".spawn = [ "${userSettings.defaultBrowser}" ];
       "Mod+I".spawn =
         if userSettings.defaultBrowser == "firefox" || userSettings.defaultBrowser == "librewolf" then
-          [ userSettings.defaultBrowser "--private-window" ]
+          [
+            userSettings.defaultBrowser
+            "--private-window"
+          ]
         else
-          [ userSettings.defaultBrowser "--incognito" ];
+          [
+            userSettings.defaultBrowser
+            "--incognito"
+          ];
       "Mod+E".spawn = [ "nautilus" ];
       "Mod+C".spawn = [ "zeditor" ];
       "Mod+Shift+C".spawn = [
