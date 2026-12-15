@@ -127,6 +127,10 @@
     ];
   }
   {
+    path = ../user/wm/niri;
+    profiles = [ "laptop" ];
+  }
+  {
     path = ../user/wm/umbriel;
     profiles = [ "laptop" ];
   }

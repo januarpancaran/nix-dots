@@ -8,7 +8,7 @@
         scheme = "Rosé Pine";
       };
       session = {
-        default = "Umbriel";
+        default = "Niri";
       };
       user = {
         default = userSettings.username;

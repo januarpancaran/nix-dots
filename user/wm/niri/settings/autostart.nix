@@ -1,0 +1,53 @@
+{ ... }:
+{
+  wayland.windowManager.niri.settings = {
+    _children = [
+      { spawn-at-startup = [ "noctalia" ]; }
+      {
+        spawn-at-startup = [
+          "gsettings"
+          "set"
+          "org.gnome.desktop.interface"
+          "gtk-theme"
+          "adw-gtk3"
+        ];
+      }
+      {
+        spawn-at-startup = [
+          "gsettings"
+          "set"
+          "org.gnome.desktop.wm.preferences"
+          "theme"
+          "adw-gtk3"
+        ];
+      }
+      {
+        spawn-at-startup = [
+          "gsettings"
+          "set"
+          "org.gnome.desktop.interface"
+          "icon-theme"
+          "Colloid-Dark"
+        ];
+      }
+      {
+        spawn-at-startup = [
+          "gsettings"
+          "set"
+          "org.gnome.desktop.interface"
+          "cursor-theme"
+          "Elaina"
+        ];
+      }
+      {
+        spawn-at-startup = [
+          "gsettings"
+          "set"
+          "org.gnome.desktop.interface"
+          "color-scheme"
+          "prefer-dark"
+        ];
+      }
+    ];
+  };
+}

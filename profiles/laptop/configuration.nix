@@ -75,6 +75,7 @@
   programs.bash.enable = true;
   programs.zsh.enable = true;
 
+  programs.niri.enable = true;
   programs.umbriel.enable = true;
 
   environment.systemPackages = with pkgs; [
