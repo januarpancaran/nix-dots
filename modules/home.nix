@@ -113,13 +113,6 @@
     ];
   }
   {
-    path = ../user/shell/shell-utils/tmux.nix;
-    profiles = [
-      "laptop"
-      "wsl"
-    ];
-  }
-  {
     path = ../user/shell/zsh.nix;
     profiles = [
       "laptop"
