@@ -15,12 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Catppuccin
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Umbriel
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
@@ -150,11 +144,7 @@
           extraSpecialArgs = {
             inherit inputs systemSettings userSettings;
           };
-          modules = [
-            inputs.catppuccin.homeModules.catppuccin
-          ]
-          ++ extraModules
-          ++ [
+          modules = extraModules ++ [
             ./profiles/${systemSettings.profile}/home.nix
           ];
         };

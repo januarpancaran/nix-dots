@@ -52,30 +52,4 @@
       color-scheme = "prefer-dark";
     };
   };
-
-  # Catppuccin
-  catppuccin =
-    let
-      default = {
-        enable = true;
-        flavor = "mocha";
-      };
-    in
-    {
-      enable = true;
-      # Disable all supported programs by default and only apply to specified packages
-      autoEnable = false;
-
-      bat = default;
-
-      fzf = default;
-
-      tmux = default // {
-        extraConfig = ''
-          set -g @catppuccin_window_status_style "rounded"
-          set -g status-right "#{E:@catppuccin_status_application}"
-          set -ag status-right "#{E:@catppuccin_status_session}"
-        '';
-      };
-    };
 }
