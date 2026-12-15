@@ -19,6 +19,7 @@
         ];
         community_ids = [
           "bat"
+          "fzf"
           "yazi"
           "zed"
         ];
