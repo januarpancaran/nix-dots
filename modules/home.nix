@@ -42,10 +42,6 @@
     ];
   }
   {
-    path = ../user/app/heroic;
-    profiles = [ "laptop" ];
-  }
-  {
     path = ../user/app/luciole;
     profiles = [ "laptop" ];
   }
