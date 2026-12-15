@@ -88,7 +88,7 @@
     profiles = [ "laptop" ];
   }
   {
-    path = ../user/app/zed-editor;
+    path = ../user/app/zed;
     profiles = [ "laptop" ];
   }
   {
