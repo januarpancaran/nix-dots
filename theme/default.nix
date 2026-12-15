@@ -25,8 +25,8 @@
     };
 
     iconTheme = {
-      package = pkgs.colloid-icon-theme;
-      name = "Colloid-Dark";
+      package = pkgs.tela-icon-theme;
+      name = "Tela-nord-dark";
     };
 
     cursorTheme = {

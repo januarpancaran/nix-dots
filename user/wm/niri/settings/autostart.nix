@@ -27,7 +27,7 @@
           "set"
           "org.gnome.desktop.interface"
           "icon-theme"
-          "Colloid-Dark"
+          "Tela-nord-dark"
         ];
       }
       {
