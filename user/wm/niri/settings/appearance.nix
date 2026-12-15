@@ -19,7 +19,7 @@
         off = { };
         active-color = "#e6a6c8";
         inactive-color = "#10111b";
-        urgent-color ="#f08a9b";
+        urgent-color = "#f08a9b";
       };
 
       border = {
@@ -43,8 +43,8 @@
 
     recent-windows = {
       highlight = {
-          active-color = "#e6a6c8";
-          urgent-color = "#f08a9b";
+        active-color = "#e6a6c8";
+        urgent-color = "#f08a9b";
       };
     };
   };

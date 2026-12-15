@@ -6,10 +6,11 @@
       "Mod+T".spawn = [ "ghostty" ];
       "Mod+B".spawn = [ "${userSettings.defaultBrowser}" ];
       "Mod+I".spawn = [
-        (if userSettings.defaultBrowser == "firefox" || userSettings.defaultBrowser == "librewolf" then
-          "${userSettings.defaultBrowser} --private-window"
-        else
-          "${userSettings.defaultBrowser} --incognito"
+        (
+          if userSettings.defaultBrowser == "firefox" || userSettings.defaultBrowser == "librewolf" then
+            "${userSettings.defaultBrowser} --private-window"
+          else
+            "${userSettings.defaultBrowser} --incognito"
         )
       ];
       "Mod+E".spawn = [ "nautilus" ];
