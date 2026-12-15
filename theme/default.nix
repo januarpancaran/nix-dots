@@ -25,8 +25,8 @@
     };
 
     iconTheme = {
-      package = pkgs.tela-icon-theme;
-      name = "Tela-nord-dark";
+      package = pkgs.tela-circle-icon-theme.override { colorVariants = [ "nord" ]; };
+      name = "Tela-circle-nord-dark";
     };
 
     cursorTheme = {

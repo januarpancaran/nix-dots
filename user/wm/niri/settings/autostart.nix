@@ -27,7 +27,7 @@
           "set"
           "org.gnome.desktop.interface"
           "icon-theme"
-          "Tela-nord-dark"
+          "Tela-circle-nord-dark"
         ];
       }
       {
