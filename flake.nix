@@ -30,12 +30,6 @@
       url = "github:noctalia-dev/noctalia/cachix";
     };
 
-    # Noctalia Greeter
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Noctalia Community Plugins
     noctalia-community-plugins = {
       url = "github:noctalia-dev/community-plugins/main";
@@ -151,9 +145,7 @@
     in
     {
       nixosConfigurations = {
-        laptop = mkNixosConfig laptopSettings [
-          inputs.noctalia-greeter.nixosModules.default
-        ];
+        laptop = mkNixosConfig laptopSettings [ ];
         wsl = mkNixosConfig wslSettings [
           inputs.nixos-wsl.nixosModules.default
         ];
