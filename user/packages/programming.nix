@@ -19,9 +19,6 @@ let
   cargo = withNixLd "cargo" pkgs.cargo "cargo";
   dotnet = withNixLd "dotnet" pkgs.dotnet-sdk_10 "dotnet";
   go = withNixLd "go" pkgs.go "go";
-  java = withNixLd "java" pkgs.jetbrains.jdk "java";
-  javac = withNixLd "javac" pkgs.jetbrains.jdk "javac";
-  jar = withNixLd "jar" pkgs.jetbrains.jdk "jar";
   node = withNixLd "node" pkgs.nodejs "node";
   npm = withNixLd "npm" pkgs.nodejs "npm";
   npx = withNixLd "npx" pkgs.nodejs "npx";
