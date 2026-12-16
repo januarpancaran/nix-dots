@@ -20,7 +20,6 @@
       papers
       spotify
       telegram-desktop
-      zoom-us
       zotero
     ]
     ++ lib.optionals userSettings.enableProgrammingPkgs [
