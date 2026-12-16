@@ -43,11 +43,7 @@ in
       gnumake
       go
       antigravity-cli
-      java
-      javac
-      jar
       kiro-cli
-      kotlin
       libyaml
       lua
       ngrok
