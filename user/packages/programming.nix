@@ -55,7 +55,7 @@ in
       npx
       openssl
       php
-      php84Packages.composer
+      php85Packages.composer
       pkg-config
       python
       python3
