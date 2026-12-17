@@ -10,9 +10,9 @@
   * Or import directly:
   *   home.pointerCursor.package = import ../lib/elainaCursorTheme.nix { inherit pkgs; };
 */
-{ pkgs }:
+{ stdenvNoCC }:
 
-pkgs.stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation {
   pname = "elainaCursorTheme";
   version = "1.0";
   src = ../theme/cursors/elaina;
