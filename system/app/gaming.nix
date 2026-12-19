@@ -10,6 +10,11 @@ lib.mkIf systemSettings.enableGaming {
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     gamescopeSession.enable = true;
+    extraCompatPackages = with pkgs; [
+      dwproton-bin
+      proton-cachyos-bin
+      proton-ge-bin
+    ];
   };
 
   programs.gamescope.enable = true;
@@ -18,6 +23,5 @@ lib.mkIf systemSettings.enableGaming {
   environment.systemPackages = with pkgs; [
     mangohud
     protontricks
-    protonplus
   ];
 }
