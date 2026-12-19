@@ -30,5 +30,7 @@
 
       timeout = 5;
     };
+
+    plymouth.enable = lib.mkDefault true;
   };
 }
