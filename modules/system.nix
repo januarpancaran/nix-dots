@@ -73,6 +73,10 @@
     profiles = [ "wsl" ];
   }
   {
+    path = ../system/services/btrfs-scrub.nix;
+    profiles = [ "laptop" ];
+  }
+  {
     path = ../system/services/dbus.nix;
     profiles = [
       "laptop"
