@@ -44,8 +44,11 @@ in
     };
 
     iconTheme = {
-      package = pkgs.colloid-icon-theme;
-      name = "Colloid-Dark";
+      package = pkgs.colloid-icon-theme.override {
+        schemeVariants = [ "catppuccin" ];
+        colorVariants = [ "pink" ];
+      };
+      name = "Colloid-Pink-Catppuccin-Dark";
     };
 
     cursorTheme = {
