@@ -35,6 +35,12 @@
       url = "github:noctalia-dev/community-plugins/main";
       flake = false;
     };
+
+    # Qt6ct-kde
+    qt6ct-kde-patch = {
+      url = "file+https://aur.archlinux.org/cgit/aur.git/plain/qt6ct-shenanigans.patch?h=qt6ct-kde";
+      flake = false;
+    };
   };
 
   outputs =

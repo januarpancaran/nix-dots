@@ -1,4 +1,16 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
+let
+  qt6ct-kde = pkgs.qt6Packages.qt6ct.overrideAttrs (old: {
+    pname = "qt6ct-kde";
+    patches = (old.patches or []) ++ [ inputs.qt6ct-kde-patch ];
+    buildInputs = (old.buildInputs or [ ]) ++ (with pkgs.kdePackages; [
+      kconfig
+      kcolorscheme
+      kiconthemes
+      qtdeclarative
+    ]);
+  });
+in
 {
   home.pointerCursor = {
     enable = true;
@@ -43,7 +55,7 @@
     enable = true;
 
     platformTheme = {
-      package = pkgs.qt6Packages.qt6ct;
+      package = qt6ct-kde;
       name = "qt6ct";
     };
   };
