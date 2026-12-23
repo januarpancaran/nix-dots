@@ -36,35 +36,38 @@ in
   home.packages = lib.optionals userSettings.enableProgrammingPkgs (
     with pkgs;
     [
+      antigravity-cli
       bun
       cargo
       devenv
       dotnet
       gcc
+      gem
       github-cli
       gmp
       gnumake
       go
-      antigravity-cli
+      jar
+      java
+      javac
       kiro-cli
       libyaml
       lua
       ngrok
       nil
       nixd
-      nssTools
       node
       npm
       npx
+      nssTools
       openssl
       php
       php85Packages.composer
       pkg-config
+      powershell
       python
       python3
-      powershell
       ruby
-      gem
       rustc
       spring-boot-cli
       uv
