@@ -9,7 +9,17 @@
   userSettings,
   ...
 }:
-
+let
+  btrfs = subvol: {
+    device = "/dev/disk/by-label/NIXOS_ROOT";
+    fsType = "btrfs";
+    options = [
+      "noatime"
+      "compress=zstd:1"
+      "subvol=${subvol}"
+    ];
+  };
+in
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -33,10 +43,14 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-label/NIXOS_ROOT";
-    fsType = "ext4";
-  };
+  fileSystems."/"          = btrfs "@";
+  fileSystems."/nix"       = btrfs "@nix";
+  fileSystems."/home"      = btrfs "@home";
+  fileSystems."/root"      = btrfs "@root";
+  fileSystems."/srv"       = btrfs "@srv";
+  fileSystems."/var/cache" = btrfs "@cache";
+  fileSystems."/var/log"   = btrfs "@log" // { neededForBoot = true; };
+  fileSystems."/var/tmp"   = btrfs "@tmp";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/NIXOS_BOOT";
