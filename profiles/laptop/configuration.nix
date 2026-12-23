@@ -54,6 +54,7 @@
 
   users = {
     users.${userSettings.username} = {
+      description = userSettings.fullName;
       isNormalUser = true;
       extraGroups = [
         "wheel"
