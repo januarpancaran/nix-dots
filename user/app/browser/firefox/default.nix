@@ -10,6 +10,5 @@ lib.mkIf (builtins.elem "firefox" userSettings.enableBrowsers) {
     package = pkgs.firefox;
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
-
   };
 }

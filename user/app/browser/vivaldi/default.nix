@@ -12,11 +12,8 @@ lib.mkIf (builtins.elem "vivaldi" userSettings.enableBrowsers) {
     };
     enable = true;
     commandLineArgs = [
-      "--enable-features=UseOzonePlatform,TouchpadOverscrollHistoryNavigation,AcceleratedVideoEncoder,VaapiOnNvidiaGPUs,VaapiIgnoreDriverChecks,VaapiVideoDecoder,PlatformHEVCDecoderSupport,UseMultiPlaneFormatForHardwareVideo"
+      "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,TouchpadOverscrollHistoryNavigation,WaylandWindowDecorations"
       "--ozone-platform=wayland"
-      "--ignore-gpu-blocklist"
-      "--enable-zero-copy"
-      "--enable-hardware-overlays"
     ];
   };
 }
