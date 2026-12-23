@@ -43,14 +43,16 @@ in
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/"          = btrfs "@";
-  fileSystems."/nix"       = btrfs "@nix";
-  fileSystems."/home"      = btrfs "@home";
-  fileSystems."/root"      = btrfs "@root";
-  fileSystems."/srv"       = btrfs "@srv";
+  fileSystems."/" = btrfs "@";
+  fileSystems."/nix" = btrfs "@nix";
+  fileSystems."/home" = btrfs "@home";
+  fileSystems."/root" = btrfs "@root";
+  fileSystems."/srv" = btrfs "@srv";
   fileSystems."/var/cache" = btrfs "@cache";
-  fileSystems."/var/log"   = btrfs "@log" // { neededForBoot = true; };
-  fileSystems."/var/tmp"   = btrfs "@tmp";
+  fileSystems."/var/log" = btrfs "@log" // {
+    neededForBoot = true;
+  };
+  fileSystems."/var/tmp" = btrfs "@tmp";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-label/NIXOS_BOOT";
