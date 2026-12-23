@@ -141,7 +141,7 @@
   }
   {
     path = ../system/services/warp.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/xdg-portal.nix;
