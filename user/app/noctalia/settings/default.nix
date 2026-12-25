@@ -12,6 +12,7 @@
           "ghostty"
           "gtk3"
           "gtk4"
+          "kcolorscheme"
           "luciole"
           "niri"
           "qt"
