@@ -15,7 +15,7 @@
 
       cursor = {
         theme = "Elaina";
-        size = 32;
+        size = 24;
       };
     };
   };

@@ -23,7 +23,7 @@ in
     enable = true;
     package = pkgs.callPackage ../lib/elainaCursorTheme.nix { };
     name = "Elaina";
-    size = 32;
+    size = 24;
     gtk.enable = true;
     x11.enable = true;
   };
@@ -54,7 +54,7 @@ in
     cursorTheme = {
       package = pkgs.callPackage ../lib/elainaCursorTheme.nix { };
       name = "Elaina";
-      size = 32;
+      size = 24;
     };
 
     gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
