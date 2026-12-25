@@ -69,7 +69,6 @@ in
       python3
       ruby
       rustc
-      spring-boot-cli
       uv
       zig
       zlib
