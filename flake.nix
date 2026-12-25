@@ -15,6 +15,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Helium Browser
+    helium = {
+      url = "github:januarpancaran/helium-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Umbriel
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
@@ -56,12 +62,12 @@
 
         /*
           Optional Features:
-          - enableBrowsers: "firefox", "brave-origin", "google-chrome", "librewolf", "vivaldi"
+          - enableBrowsers: "helium", "firefox", "brave-origin", "google-chrome", "librewolf", "vivaldi"
           - defaultBrowser: default browser from enableBrowsers
           - enableProgrammingPkgs: install packages from user/packages/programming.nix
         */
-        enableBrowsers = [ "brave-origin" ];
-        defaultBrowser = "brave-origin";
+        enableBrowsers = [ "helium" ];
+        defaultBrowser = "helium";
         enableProgrammingPkgs = true;
       };
 
@@ -120,6 +126,7 @@
         system:
         import inputs.nixpkgs {
           inherit system;
+          overlays = [ inputs.helium.overlays.default ];
           config = {
             allowUnfree = true;
             allowBroken = false;

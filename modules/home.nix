@@ -19,6 +19,10 @@
     profiles = [ "laptop" ];
   }
   {
+    path = ../user/app/browser/helium;
+    profiles = [ "laptop" ];
+  }
+  {
     path = ../user/app/browser/librewolf;
     profiles = [ "laptop" ];
   }
