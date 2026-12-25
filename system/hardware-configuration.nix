@@ -70,7 +70,7 @@ in
 
   zramSwap = {
     enable = true;
-    algorithm = "zstd";
+    algorithm = "zstd(level=1)";
     memoryPercent = 100;
     priority = 100;
   };
