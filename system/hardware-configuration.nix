@@ -39,7 +39,7 @@ in
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.initrd.luks.devices.cryptlvm.device = "/dev/disk/by-label/NIXOS_LUKS";
+  boot.initrd.luks.devices.cryptluks.device = "/dev/disk/by-label/NIXOS_LUKS";
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
