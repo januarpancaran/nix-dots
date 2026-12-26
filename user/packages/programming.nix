@@ -15,24 +15,28 @@ let
       exec -a "$0" ${package}/bin/${executable} "$@"
     '';
 
-  # A complete JDK directory for IDEs, with `java` wrapped for nix-ld.
-  jdkWithNixLd = pkgs.symlinkJoin {
-    name = "openjdk25-nix-ld";
-    paths = [ pkgs.openjdk25.home ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postBuild = ''
-      wrapProgram $out/bin/java \
-        --run 'export LD_LIBRARY_PATH="$NIX_LD_LIBRARY_PATH"'
-    '';
-  };
+  # A complete JDK with its launchers wrapped for nix-ld.
+  jdkWithNixLd =
+    let
+      jdk = pkgs.symlinkJoin {
+        name = "openjdk25-nix-ld";
+        paths = [ pkgs.openjdk25.home ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          for exe in java javac jar; do
+            wrapProgram $out/bin/$exe \
+              --run 'export LD_LIBRARY_PATH="$NIX_LD_LIBRARY_PATH"'
+          done
+        '';
+      };
+    in
+    # programs.java reads `home` to set JAVA_HOME.
+    jdk // { home = "${jdk}"; };
 
   bun = withNixLd "bun" pkgs.bun "bun";
   cargo = withNixLd "cargo" pkgs.cargo "cargo";
   dotnet = withNixLd "dotnet" pkgs.dotnet-sdk_10 "dotnet";
   go = withNixLd "go" pkgs.go "go";
-  java = withNixLd "java" pkgs.openjdk25 "java";
-  javac = withNixLd "javac" pkgs.openjdk25 "javac";
-  jar = withNixLd "jar" pkgs.openjdk25 "jar";
   node = withNixLd "node" pkgs.nodejs "node";
   npm = withNixLd "npm" pkgs.nodejs "npm";
   npx = withNixLd "npx" pkgs.nodejs "npx";
@@ -44,7 +48,13 @@ let
   rustc = withNixLd "rustc" pkgs.rustc "rustc";
 in
 {
-  # Stable JDK path that IntelliJ detects automatically.
+  # Installs the JDK and sets JAVA_HOME.
+  programs.java = {
+    enable = userSettings.enableProgrammingPkgs;
+    package = jdkWithNixLd;
+  };
+
+  # Stable JDK path for IntelliJ.
   home.file.".jdks/openjdk25" = lib.mkIf userSettings.enableProgrammingPkgs {
     source = jdkWithNixLd;
   };
@@ -63,9 +73,6 @@ in
       gmp
       gnumake
       go
-      jar
-      java
-      javac
       kiro-cli
       libyaml
       lua
