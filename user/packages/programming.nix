@@ -15,6 +15,17 @@ let
       exec -a "$0" ${package}/bin/${executable} "$@"
     '';
 
+  # A complete JDK directory for IDEs, with `java` wrapped for nix-ld.
+  jdkWithNixLd = pkgs.symlinkJoin {
+    name = "openjdk25-nix-ld";
+    paths = [ pkgs.openjdk25.home ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/java \
+        --run 'export LD_LIBRARY_PATH="$NIX_LD_LIBRARY_PATH"'
+    '';
+  };
+
   bun = withNixLd "bun" pkgs.bun "bun";
   cargo = withNixLd "cargo" pkgs.cargo "cargo";
   dotnet = withNixLd "dotnet" pkgs.dotnet-sdk_10 "dotnet";
@@ -33,6 +44,11 @@ let
   rustc = withNixLd "rustc" pkgs.rustc "rustc";
 in
 {
+  # Stable JDK path that IntelliJ detects automatically.
+  home.file.".jdks/openjdk25" = lib.mkIf userSettings.enableProgrammingPkgs {
+    source = jdkWithNixLd;
+  };
+
   home.packages = lib.optionals userSettings.enableProgrammingPkgs (
     with pkgs;
     [
