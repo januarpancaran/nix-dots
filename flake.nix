@@ -54,8 +54,8 @@
     let
       # Shared user settings
       userSettings = {
-        username = "hayudaang";
-        fullName = "HayuDaang";
+        username = "arius";
+        fullName = "Arius Iubar";
         defaultShell = "zsh"; # or "bash"
         gitUsername = "Januar Pancaran";
         gitEmail = "januar352@gmail.com";
