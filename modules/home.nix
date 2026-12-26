@@ -106,7 +106,7 @@
     ];
   }
   {
-    path = ../user/shell/shell-utils/starship;
+    path = ../user/shell/shell-utils/starship.nix;
     profiles = [
       "laptop"
       "wsl"
