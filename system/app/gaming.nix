@@ -2,6 +2,7 @@
   lib,
   pkgs,
   systemSettings,
+  userSettings,
   ...
 }:
 lib.mkIf systemSettings.enableGaming {
