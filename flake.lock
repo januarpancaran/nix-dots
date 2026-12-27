@@ -1,5 +1,79 @@
 {
   "nodes": {
+    "falcond": {
+      "inputs": {
+        "falcond-gui": "falcond-gui",
+        "falcond-profiles": "falcond-profiles",
+        "falcond-src": "falcond-src",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "otter-conf": "otter-conf",
+        "otter-desktop": "otter-desktop",
+        "otter-utils": "otter-utils"
+      },
+      "locked": {
+        "lastModified": 1798409903,
+        "narHash": "sha256-cBOrRA04RyBxw9+meEefEYaIPcJuDm2hQjUqcFAclp8=",
+        "owner": "januarpancaran",
+        "repo": "falcond-flake",
+        "rev": "312c4714f38165266417b5b77fc3754f0fd206cb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "januarpancaran",
+        "repo": "falcond-flake",
+        "type": "github"
+      }
+    },
+    "falcond-gui": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794832871,
+        "narHash": "sha256-V4x3ntWNZdEUd31MD/1qk5xy4d8TwliJLUzT8m2ynT8=",
+        "ref": "refs/heads/main",
+        "rev": "dcd7e1b8a6d1e239a0efd8091c4daf4026f406af",
+        "revCount": 63,
+        "type": "git",
+        "url": "https://git.pika-os.com/custom-gui-packages/falcond-gui"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.pika-os.com/custom-gui-packages/falcond-gui"
+      }
+    },
+    "falcond-profiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1783540744,
+        "narHash": "sha256-K9l8if+Z/6bh/6t8f1fQKrb0IjdW7s1JNb24BDhBrCA=",
+        "owner": "PikaOS-Linux",
+        "repo": "falcond-profiles",
+        "rev": "2c521cbe01a3fb092ef3ddf61b111a600ef9f673",
+        "type": "github"
+      },
+      "original": {
+        "owner": "PikaOS-Linux",
+        "repo": "falcond-profiles",
+        "type": "github"
+      }
+    },
+    "falcond-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785861881,
+        "narHash": "sha256-3MrcecZm8p0QT704SOLJVoyOs5jis/B8aq0ldiuA7xI=",
+        "owner": "PikaOS-Linux",
+        "repo": "falcond",
+        "rev": "98f92fb093fecc7cfa9d728fd015b1ef2942ac37",
+        "type": "github"
+      },
+      "original": {
+        "owner": "PikaOS-Linux",
+        "repo": "falcond",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -185,6 +259,60 @@
         "type": "github"
       }
     },
+    "otter-conf": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782409110,
+        "narHash": "sha256-mUNOaNHWX14QmDWQJyS1XWziagVFyg009RXyixBhEgU=",
+        "ref": "refs/tags/v0.11.25",
+        "rev": "8cf5df2117daba9b3af87cdedf3f92aa24a5f40e",
+        "revCount": 224,
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-conf"
+      },
+      "original": {
+        "ref": "refs/tags/v0.11.25",
+        "rev": "8cf5df2117daba9b3af87cdedf3f92aa24a5f40e",
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-conf"
+      }
+    },
+    "otter-desktop": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782409117,
+        "narHash": "sha256-Q+OlN86QU+R9p3iCTPcvLBG1XYgS6lQd/RnNfK9BYwo=",
+        "ref": "refs/tags/v0.11.25",
+        "rev": "c018c37f32873eb93603a93450e101064de1ded6",
+        "revCount": 253,
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-desktop"
+      },
+      "original": {
+        "ref": "refs/tags/v0.11.25",
+        "rev": "c018c37f32873eb93603a93450e101064de1ded6",
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-desktop"
+      }
+    },
+    "otter-utils": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782409108,
+        "narHash": "sha256-urzk9qHeFdJ+Uv2267qBWxDey0n2c4wbW2aGN0tWtWQ=",
+        "ref": "refs/tags/v0.11.25",
+        "rev": "de2219f05c41a180bce304cf377a2983c303e870",
+        "revCount": 63,
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-utils"
+      },
+      "original": {
+        "ref": "refs/tags/v0.11.25",
+        "rev": "de2219f05c41a180bce304cf377a2983c303e870",
+        "type": "git",
+        "url": "https://git.pika-os.com/otter-shell/otter-utils"
+      }
+    },
     "qt6ct-kde-patch": {
       "flake": false,
       "locked": {
@@ -199,6 +327,7 @@
     },
     "root": {
       "inputs": {
+        "falcond": "falcond",
         "helium": "helium",
         "home-manager": "home-manager",
         "luciole": "luciole",
