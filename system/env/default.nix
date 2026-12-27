@@ -22,8 +22,7 @@ let
     then
       "brave-origin"
     else if
-      builtins.elem "helium" userSettings.enableBrowsers
-      && userSettings.defaultBrowser == "helium"
+      builtins.elem "helium" userSettings.enableBrowsers && userSettings.defaultBrowser == "helium"
     then
       "helium"
     else
