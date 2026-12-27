@@ -35,10 +35,6 @@
     profiles = [ "laptop" ];
   }
   {
-    path = ../user/app/game-performance;
-    profiles = [ "laptop" ];
-  }
-  {
     path = ../user/app/git;
     profiles = [
       "laptop"
