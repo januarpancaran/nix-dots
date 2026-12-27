@@ -33,7 +33,7 @@ in
   environment.sessionVariables = {
     EDITOR = "nvim";
     XCURSOR_THEME = "Elaina";
-    XCURSOR_SIZE = 32;
+    XCURSOR_SIZE = 24;
     XDG_SESSION_TYPE = "wayland";
     QT_QPA_PLATFORMTHEME = "qt6ct";
     QT_QPA_PLATFORM = "wayland;xcb";
