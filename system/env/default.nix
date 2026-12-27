@@ -21,6 +21,11 @@ let
       && userSettings.defaultBrowser == "brave-origin"
     then
       "brave-origin"
+    else if
+      builtins.elem "helium" userSettings.enableBrowsers
+      && userSettings.defaultBrowser == "helium"
+    then
+      "helium"
     else
       null;
 in
