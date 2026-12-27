@@ -21,6 +21,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Falcond
+    falcond = {
+      url = "github:januarpancaran/falcond-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Umbriel
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
@@ -159,7 +165,9 @@
     in
     {
       nixosConfigurations = {
-        laptop = mkNixosConfig laptopSettings [ ];
+        laptop = mkNixosConfig laptopSettings [
+          inputs.falcond.nixosModules.default
+        ];
         wsl = mkNixosConfig wslSettings [
           inputs.nixos-wsl.nixosModules.default
         ];
