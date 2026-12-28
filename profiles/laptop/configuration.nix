@@ -63,7 +63,6 @@
         "networkmanager"
         "libvirtd"
         "podman"
-        "gamemode"
       ];
       shell = if userSettings.defaultShell == "bash" then pkgs.bashInteractive else pkgs.zsh;
     };
