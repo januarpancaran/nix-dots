@@ -9,7 +9,8 @@
           "1.0.0.1#one.one.one.one"
         ];
         FallbackDNS = [ ];
-        Domains = "~.";
+        Domains = [ "~." ];
+	DNSSEC = true;
         DNSOverTLS = "yes";
       };
     };
