@@ -1,7 +1,7 @@
-{ systemSettings, ... }:
-{
+{ lib, systemSettings, ... }:
+lib.mkIf systemSettings.enableSystemdResolved {
   services.resolved = {
-    enable = systemSettings.enableSystemdResolved;
+    enable = true;
     settings = {
       Resolve = {
         DNS = [
@@ -14,5 +14,10 @@
         DNSOverTLS = "yes";
       };
     };
+  };
+
+  programs.captive-browser = {
+    enable = true;
+    interface = "wlp0s20f3";
   };
 }
