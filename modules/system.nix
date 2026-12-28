@@ -88,12 +88,8 @@
     profiles = [ "laptop" ];
   }
   {
-    path = ../system/services/gdm.nix;
-    profiles = [ "personal" ];
-  }
-  {
     path = ../system/services/gnome.nix;
-    profiles = [ "personal" ];
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/gnome-keyring.nix;
