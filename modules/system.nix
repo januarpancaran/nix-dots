@@ -126,6 +126,10 @@
     ];
   }
   {
+    path = ../system/services/systemd-oomd.nix;
+    profiles = [ "laptop" ];
+  }
+  {
     path = ../system/services/tlp.nix;
     profiles = [ "laptop" ];
   }
