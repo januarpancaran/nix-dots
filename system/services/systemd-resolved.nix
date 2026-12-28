@@ -1,16 +1,23 @@
 { lib, systemSettings, ... }:
 lib.mkIf systemSettings.enableSystemdResolved {
+  networking.nameservers = [
+    "1.1.1.1#one.one.one.one"
+      "1.0.0.1#one.one.one.one"
+      "2606:4700:4700::1111#one.one.one.one"
+      "2606:4700:4700::1001#one.one.one.one"
+  ];
+
   services.resolved = {
     enable = true;
     settings = {
       Resolve = {
-        DNS = [
-          "1.1.1.1#one.one.one.one"
-          "1.0.0.1#one.one.one.one"
-        ];
-        FallbackDNS = [ ];
+	FallbackDNS = [
+	  "1.1.1.1#one.one.one.one"
+	    "1.0.0.1#one.one.one.one"
+	    "2606:4700:4700::1111#one.one.one.one"
+	    "2606:4700:4700::1001#one.one.one.one"
+	];
         Domains = [ "~." ];
-	DNSSEC = true;
         DNSOverTLS = "yes";
       };
     };
