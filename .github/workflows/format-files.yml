@@ -24,7 +24,7 @@ jobs:
 
       - name: Run nixfmt-tree
         run: |
-          nix run nixpkgs#nixfmt-tree -- --ci .
+          nix run nixpkgs#nixfmt-tree -- .
 
       - name: Push back changes
         uses: stefanzweifel/git-auto-commit-action@v6
