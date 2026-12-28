@@ -8,6 +8,11 @@
     profiles = [ "laptop" ];
   }
   {
+    path = ../system/app/dconf.nix;
+    profiles = [ "laptop" ];
+  }
+
+  {
     path = ../system/app/gaming.nix;
     profiles = [ "laptop" ];
   }
@@ -75,13 +80,6 @@
   {
     path = ../system/services/btrfs-scrub.nix;
     profiles = [ "laptop" ];
-  }
-  {
-    path = ../system/services/dbus.nix;
-    profiles = [
-      "laptop"
-      "wsl"
-    ];
   }
   {
     path = ../system/services/flatpak.nix;
