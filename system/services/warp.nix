@@ -1,7 +1,6 @@
-{ pkgs, ... }: {
+{ systemSettings, ... }: {
   services.cloudflare-warp = {
-    package = pkgs.cloudflare-warp;
-    enable = true;
+    enable = !systemSettings.enableSystemdResolved;
     openFirewall = true;
   };
 }

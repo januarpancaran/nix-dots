@@ -97,6 +97,7 @@
           - enableFlatpak: install and setup flatpak
           - enableMySQL: install MySQL service
           - enablePostgreSQL: install PostgreSQL service
+          - enableSystemdResolved: set DNS with systemd-resolved
           - enableVM: install virtual machine via qemu and virt-manager
           - enableAndroidDev: install Android Studio + emulator runtime support
         */
@@ -105,6 +106,7 @@
         enableFlatpak = true;
         enableMySQL = true;
         enablePostgreSQL = true;
+        enableSystemdResolved = true;
         enableVM = false;
         enableAndroidDev = false;
       };

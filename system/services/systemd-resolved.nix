@@ -1,6 +1,7 @@
+{ systemSettings, ... }:
 {
   services.resolved = {
-    enable = true;
+    enable = systemSettings.enableSystemdResolved;
     settings = {
       Resolve = {
         DNS = [
