@@ -1,6 +1,6 @@
-{ lib, ... }:
+{ lib, userSettings, ... }:
 let
-  brave = "brave-origin.desktop";
+  browser = "${userSettings.defaultBrowser}.desktop";
   loupe = "org.gnome.Loupe.desktop";
   zed = "dev.zed.Zed.desktop";
   papers = "org.gnome.Papers.desktop";
@@ -62,7 +62,7 @@ in
     enable = true;
 
     defaultApplications =
-      mapTo brave (
+      mapTo browser (
         webTypes
         ++ [
           "x-scheme-handler/about"
@@ -75,7 +75,7 @@ in
       // mapTo onlyoffice officeTypes;
 
     addedAssociations =
-      mapTo brave webTypes
+      mapTo browser webTypes
       // mapTo loupe imageTypes
       // mapTo zed textTypes
       // mapTo papers readerTypes
