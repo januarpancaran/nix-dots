@@ -88,6 +88,11 @@
     profiles = [ "laptop" ];
   }
   {
+    path = ../system/services/gdm.nix;
+    profiles = [ "laptop" ];
+  }
+
+  {
     path = ../system/services/gnome.nix;
     profiles = [ "laptop" ];
   }
@@ -101,10 +106,6 @@
       "laptop"
       "wsl"
     ];
-  }
-  {
-    path = ../system/services/noctalia-greeter.nix;
-    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/others.nix;
