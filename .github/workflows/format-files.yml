@@ -5,9 +5,8 @@ on:
     branches: ["*"]
     paths:
       - "**.nix"
-      - "**.sh"
-      - "**.lua"
   pull_request:
+  workflow_dispatch:
 
 jobs:
   auto-format:
@@ -25,15 +24,7 @@ jobs:
 
       - name: Run nixfmt-tree
         run: |
-          nix run nixpkgs#nixfmt-tree -- .
-
-      - name: Run shfmt
-        run: |
-          nix run nixpkgs#shfmt -- -w -i 2 -ci -sr .
-
-      - name: Run stylua
-        run: |
-          nix run nixpkgs#stylua -- .
+          nix run nixpkgs#nixfmt-tree -- --ci .
 
       - name: Push back changes
         uses: stefanzweifel/git-auto-commit-action@v6
