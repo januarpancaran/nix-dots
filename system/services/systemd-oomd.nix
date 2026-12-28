@@ -1,7 +1,7 @@
 {
   systemd.oomd = {
     enable = true;
-    enableRootSlice = false;    # this option is pressure-based
+    enableRootSlice = false; # this option is pressure-based
     enableSystemSlice = true;
     enableUserSlices = true;
   };
