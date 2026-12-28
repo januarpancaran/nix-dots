@@ -72,6 +72,7 @@ in
     enable = true;
     algorithm = "zstd(level=1)";
     memoryPercent = 100;
+    memoryMax = 8 * 1024 * 1024 * 1024;
     priority = 100;
   };
 
