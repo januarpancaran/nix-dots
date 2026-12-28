@@ -7,6 +7,5 @@
 
   programs.noctalia = {
     enable = true;
-    package = pkgs.noctalia;
   };
 }
