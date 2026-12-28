@@ -59,11 +59,11 @@
     inputs:
     let
       # Shared user settings
-      userSettings = {
-        username = "jpancaran";
+      userSettings = rec {
+        username = "dzian";
         fullName = "Januar Pancaran";
         defaultShell = "zsh"; # or "bash"
-        gitUsername = "Januar Pancaran";
+        gitUsername = fullName;
         gitEmail = "januar352@gmail.com";
 
         /*
