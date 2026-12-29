@@ -24,7 +24,5 @@
     extraModprobeConfig = ''
       options snd slots=snd-hda-intel
     '';
-
-    extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.latest ];
   };
 }

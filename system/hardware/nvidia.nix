@@ -6,8 +6,8 @@
   ];
 
   hardware.nvidia = {
-    package = config.boot.kernelPackages.nvidiaPackages.latest;
     open = true;
+    branch = "latest";
     nvidiaSettings = true;
     modesetting.enable = true;
 
