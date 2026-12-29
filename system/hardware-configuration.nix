@@ -39,9 +39,13 @@ in
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.initrd.luks.devices.cryptluks.device = "/dev/disk/by-label/NIXOS_LUKS";
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
+
+  boot.initrd.luks.devices.cryptluks = {
+    device = "/dev/disk/by-label/NIXOS_LUKS";
+    allowDiscards = true;
+  };
 
   fileSystems."/" = btrfs "@";
   fileSystems."/nix" = btrfs "@nix";
