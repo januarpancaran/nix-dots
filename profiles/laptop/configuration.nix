@@ -73,7 +73,10 @@
   hardware.enableAllFirmware = true;
 
   programs.bash.enable = true;
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+  };
 
   programs.niri.enable = true;
   programs.umbriel.enable = true;
