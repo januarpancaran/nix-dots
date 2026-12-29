@@ -64,7 +64,6 @@
       export SSL_CERT_FILE="${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
 
       eval "$(fzf --bash)"
-      eval "$(starship init bash)"
       eval "$(zoxide init bash)"
     '';
   };
