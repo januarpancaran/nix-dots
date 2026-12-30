@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   xdg.portal = {
     enable = true;
@@ -16,7 +16,7 @@
       ];
       "org.freedesktop.impl.portal.Access" = "gtk";
       "org.freedesktop.impl.portal.Notification" = "gtk";
-      "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+      "org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7-portal";
     };
 
     config.umbriel = {
@@ -24,7 +24,7 @@
         "umbriel"
         "gtk"
       ];
-      "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+      "org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7-portal";
       "org.freedesktop.impl.portal.FileChooser" = [
         "luciole"
         "gtk"
