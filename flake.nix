@@ -2,6 +2,7 @@
   inputs = {
     # Nixpkgs
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     # NixOS-WSL
     nixos-wsl = {
@@ -28,19 +29,13 @@
     };
 
     # Umbriel
-    umbriel = {
-      url = "github:noctalia-dev/umbriel/cachix";
-    };
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     # Luciole
-    luciole = {
-      url = "github:noctalia-dev/luciole/cachix";
-    };
+    luciole.url = "github:noctalia-dev/luciole/cachix";
 
     # Noctalia
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-    };
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
     # Noctalia Community Plugins
     noctalia-community-plugins = {
@@ -134,7 +129,12 @@
         system:
         import inputs.nixpkgs {
           inherit system;
-          overlays = [ inputs.helium.overlays.default ];
+          overlays = [ 
+	    inputs.helium.overlays.default 
+	    (final: prev: {
+	      zotero = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.zotero;
+	    })
+	  ];
           config = {
             allowUnfree = true;
             allowBroken = false;
