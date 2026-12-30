@@ -125,20 +125,31 @@
         enablePostgreSQL = true;
       };
 
+      # Shared by Home Manager and NixOS
+      nixpkgsConfig = {
+        allowUnfree = true;
+        allowBroken = false;
+        permittedInsecurePackages = [
+          "firefox-esr-140-bin-unwrapped-140.17.0esr"
+        ];
+      };
+
+      overlays = [
+        inputs.helium.overlays.default
+        (final: prev: {
+          zotero =
+            (import inputs.nixpkgs-stable {
+              inherit (prev.stdenv.hostPlatform) system;
+              config = nixpkgsConfig;
+            }).zotero;
+        })
+      ];
+
       mkPkgs =
         system:
         import inputs.nixpkgs {
-          inherit system;
-          overlays = [
-            inputs.helium.overlays.default
-            (final: prev: {
-              zotero = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.zotero;
-            })
-          ];
-          config = {
-            allowUnfree = true;
-            allowBroken = false;
-          };
+          inherit system overlays;
+          config = nixpkgsConfig;
         };
 
       mkNixosConfig =
@@ -149,6 +160,12 @@
             inherit inputs systemSettings userSettings;
           };
           modules = extraModules ++ [
+            {
+              nixpkgs = {
+                inherit overlays;
+                config = nixpkgsConfig;
+              };
+            }
             ./profiles/${systemSettings.profile}/configuration.nix
           ];
         };

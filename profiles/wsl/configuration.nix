@@ -42,11 +42,6 @@
     shell = if userSettings.defaultShell == "bash" then pkgs.bashInteractive else pkgs.zsh;
   };
 
-  nixpkgs.config = {
-    allowUnfree = true;
-    allowBroken = false;
-  };
-
   environment.systemPackages = with pkgs; [
     home-manager
     wget
