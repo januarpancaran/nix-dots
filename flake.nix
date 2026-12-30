@@ -129,12 +129,12 @@
         system:
         import inputs.nixpkgs {
           inherit system;
-          overlays = [ 
-	    inputs.helium.overlays.default 
-	    (final: prev: {
-	      zotero = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.zotero;
-	    })
-	  ];
+          overlays = [
+            inputs.helium.overlays.default
+            (final: prev: {
+              zotero = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.zotero;
+            })
+          ];
           config = {
             allowUnfree = true;
             allowBroken = false;
