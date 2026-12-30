@@ -11,6 +11,7 @@
     gnome-contacts
     gnome-maps
     gnome-music
+    gnome-terminal
     gnome-tour
     gnome-weather
     totem # video player
