@@ -144,9 +144,7 @@
               oldCrl = "/nix/store/g2snc8hqrvqxx8bqpa5a0m1snp5l4lv9-firefox-onecrl";
               plain = builtins.unsafeDiscardStringContext oldCrl;
               ctx = builtins.getContext pp;
-              keep = removeAttrs ctx (
-                lib.filter (lib.hasSuffix "-firefox-onecrl.drv") (lib.attrNames ctx)
-              );
+              keep = removeAttrs ctx (lib.filter (lib.hasSuffix "-firefox-onecrl.drv") (lib.attrNames ctx));
               stripped = builtins.unsafeDiscardStringContext pp;
             in
             assert lib.assertMsg (lib.hasInfix plain stripped)
