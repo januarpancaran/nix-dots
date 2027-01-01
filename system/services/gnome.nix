@@ -8,6 +8,7 @@
     geary # email client
     gnome-calendar
     gnome-clocks
+    gnome-console
     gnome-contacts
     gnome-maps
     gnome-music
