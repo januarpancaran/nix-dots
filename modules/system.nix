@@ -31,6 +31,11 @@
     ];
   }
   {
+    path = ../system/app/ssh.nix;
+    profiles = [ "laptop" ];
+  }
+
+  {
     path = ../system/boot/bootloader.nix;
     profiles = [ "laptop" ];
   }
