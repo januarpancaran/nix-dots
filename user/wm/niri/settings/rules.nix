@@ -8,6 +8,12 @@
           clip-to-geometry = true;
         };
       }
+      {
+        window-rule = {
+          match._props.app-id = "^steam_app_.*$";
+          offscreen-fps = 30;
+        };
+      }
     ];
   };
 }
