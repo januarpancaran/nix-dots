@@ -13,11 +13,11 @@
         "otter-utils": "otter-utils"
       },
       "locked": {
-        "lastModified": 1798778530,
-        "narHash": "sha256-B8NiRKfzl1WEOVvIK6ZjzIp+6E47y3hCyxiB3oi5txE=",
+        "lastModified": 1798787501,
+        "narHash": "sha256-E8l5p0iXu3iYnzf6S2/X7ZripYuLgOsVlmvQ4NImyzc=",
         "owner": "januarpancaran",
         "repo": "falcond-flake",
-        "rev": "b0b0be8e04d4f9822658d309e0b127a467b17bff",
+        "rev": "d78780658b51c8c9ce7eb01116656eabd07cf813",
         "type": "github"
       },
       "original": {
