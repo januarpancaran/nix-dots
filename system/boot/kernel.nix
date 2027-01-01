@@ -9,6 +9,7 @@
     kernelParams = [
       "quiet"
       "splash"
+      "nowatchdog"
       "acpi_backlight=native"
       "i915.force_probe=46a6"
     ];
