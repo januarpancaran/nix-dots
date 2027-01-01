@@ -2,7 +2,6 @@
   inputs = {
     # Nixpkgs
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     # NixOS-WSL
     nixos-wsl = {
@@ -134,16 +133,40 @@
         ];
       };
 
-      overlays = [
-        inputs.helium.overlays.default
-        (final: prev: {
-          zotero =
-            (import inputs.nixpkgs-stable {
-              inherit (prev.stdenv.hostPlatform) system;
-              config = nixpkgsConfig;
-            }).zotero;
-        })
-      ];
+      overlays =
+        let
+          # Temporary: drop Zotero's OneCRL download until nixpkgs PR 609202
+          # reaches nixos-unstable.
+          inherit (inputs.nixpkgs) lib;
+          fixPostPatch =
+            pp:
+            let
+              oldCrl = "/nix/store/g2snc8hqrvqxx8bqpa5a0m1snp5l4lv9-firefox-onecrl";
+              plain = builtins.unsafeDiscardStringContext oldCrl;
+              ctx = builtins.getContext pp;
+              keep = removeAttrs ctx (
+                lib.filter (lib.hasSuffix "-firefox-onecrl.drv") (lib.attrNames ctx)
+              );
+              stripped = builtins.unsafeDiscardStringContext pp;
+            in
+            assert lib.assertMsg (lib.hasInfix plain stripped)
+              "zotero onecrl overlay is stale: nixpkgs changed the file; update or remove it";
+            builtins.appendContext (builtins.replaceStrings [ plain ] [ "/dev/null" ] stripped) keep;
+        in
+        [
+          inputs.helium.overlays.default
+          (final: prev: {
+            zotero = prev.zotero.overrideAttrs (old: {
+              postPatch = fixPostPatch old.postPatch + ''
+                substituteInPlace app/build.sh \
+                  --replace-fail '"$CALLDIR/scripts/fetch_onecrl" defaults/settings/security-state/onecrl.json' ':'
+              '';
+              npmDeps = old.npmDeps.overrideAttrs (old': {
+                postPatch = fixPostPatch old'.postPatch;
+              });
+            });
+          })
+        ];
 
       mkPkgs =
         system:
