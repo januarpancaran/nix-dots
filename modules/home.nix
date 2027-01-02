@@ -42,12 +42,12 @@
     ];
   }
   {
-      path = ../user/app/fzf;
-      profiles = [
-        "laptop"
-        "wsl"
-      ];
-    }
+    path = ../user/app/fzf;
+    profiles = [
+      "laptop"
+      "wsl"
+    ];
+  }
   {
     path = ../user/app/git;
     profiles = [
@@ -109,12 +109,12 @@
     profiles = [ "laptop" ];
   }
   {
-      path = ../user/app/zoxide;
-      profiles = [
-        "laptop"
-        "wsl"
-      ];
-    }
+    path = ../user/app/zoxide;
+    profiles = [
+      "laptop"
+      "wsl"
+    ];
+  }
   {
     path = ../user/shell/bash.nix;
     profiles = [
