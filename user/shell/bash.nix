@@ -53,9 +53,6 @@
         fastfetch
       fi
 
-      export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:${pkgs.cacert}/etc/ssl/certs"
-      export SSL_CERT_FILE="${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
-
       eval "$(fzf --bash)"
       eval "$(zoxide init bash)"
     '';
