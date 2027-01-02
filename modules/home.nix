@@ -109,6 +109,13 @@
     ];
   }
   {
+      path = ../user/shell/path.nix;
+      profiles = [
+        "laptop"
+        "wsl"
+      ];
+    }
+  {
     path = ../user/shell/zsh.nix;
     profiles = [
       "laptop"
