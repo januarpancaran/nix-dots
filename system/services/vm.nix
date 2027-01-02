@@ -2,13 +2,10 @@
   lib,
   pkgs,
   systemSettings,
+  userSettings,
   ...
 }:
 lib.mkIf systemSettings.enableVM {
-  environment.systemPackages = with pkgs; [
-    qemu
-  ];
-
   virtualisation = {
     libvirtd = {
       enable = true;
@@ -24,8 +21,8 @@ lib.mkIf systemSettings.enableVM {
 
   programs.virt-manager.enable = true;
 
-  services = {
-    qemuGuest.enable = true;
-    spice-vdagentd.enable = true;
-  };
+  users.users.${userSettings.username}.extraGroups = [ "libvirtd" ];
+
+  # Disable copy-on-write for newly created disk images (Btrfs)
+  systemd.tmpfiles.rules = [ "h /var/lib/libvirt/images - - - - +C" ];
 }

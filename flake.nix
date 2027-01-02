@@ -101,7 +101,7 @@
         enableMySQL = true;
         enablePostgreSQL = true;
         enableSystemdResolved = true;
-        enableVM = false;
+        enableVM = true;
         enableAndroidDev = false;
       };
 
