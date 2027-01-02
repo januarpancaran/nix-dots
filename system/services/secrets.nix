@@ -6,5 +6,5 @@
   services.gnome.gcr-ssh-agent.enable = true;
   programs.ssh.startAgent = false;
 
-  services.dbus.packages = [ pkgs.gcr ];
+  services.dbus.packages = [ pkgs.gcr_3 ];
 }
