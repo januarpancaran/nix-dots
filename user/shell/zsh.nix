@@ -78,7 +78,6 @@
       export PATH="$PATH:$(go env GOPATH)/bin"
       export GEM_HOME="$(gem env home)"
       export PATH="$PATH:$GEM_HOME/bin"
-      export PATH="$PATH:$HOME/.npm-global/bin"
       export PATH="$PATH:$HOME/.cargo/bin"
 
       export SSL_CERT_DIR="$HOME/.aspnet/dev-certs/trust:${pkgs.cacert}/etc/ssl/certs"

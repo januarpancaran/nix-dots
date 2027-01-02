@@ -1,6 +1,8 @@
 { config, ... }:
+let
+  prefix = "${config.xdg.dataHome}/npm";
+in
 {
-  home.file.".npmrc".text = ''
-    prefix=${config.home.homeDirectory}/.npm-global
-  '';
+  home.sessionVariables.NPM_CONFIG_PREFIX = prefix;
+  home.sessionPath = [ "${prefix}/bin" ];
 }
