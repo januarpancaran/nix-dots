@@ -14,8 +14,20 @@
         email = userSettings.gitEmail;
       };
 
+      core.editor = "nvim";
       init.defaultBranch = "main";
-      pull.rebase = false;
+      pull.rebase = true;
+      push.autoSetupRemote = true;
+      fetch.prune = true;
+      merge.conflictStyle = "zdiff3";
+      diff.algorithm = "histogram";
+      rerere.enabled = true;
+
+      rebase = {
+        autoStash = true;
+        autoSquash = true;
+        updateRefs = true;
+      };
     };
   };
 }
