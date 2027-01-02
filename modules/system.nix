@@ -31,10 +31,6 @@
     ];
   }
   {
-    path = ../system/app/ssh.nix;
-    profiles = [ "laptop" ];
-  }
-  {
     path = ../system/boot/bootloader.nix;
     profiles = [ "laptop" ];
   }
@@ -128,6 +124,10 @@
       "laptop"
       "wsl"
     ];
+  }
+  {
+    path = ../system/services/secrets.nix;
+    profiles = [ "laptop" ];
   }
   {
     path = ../system/services/systemd-oomd.nix;
