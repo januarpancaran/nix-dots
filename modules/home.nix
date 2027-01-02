@@ -42,6 +42,13 @@
     ];
   }
   {
+      path = ../user/app/fzf;
+      profiles = [
+        "laptop"
+        "wsl"
+      ];
+    }
+  {
     path = ../user/app/git;
     profiles = [
       "laptop"
@@ -101,6 +108,13 @@
     path = ../user/app/zed;
     profiles = [ "laptop" ];
   }
+  {
+      path = ../user/app/zoxide;
+      profiles = [
+        "laptop"
+        "wsl"
+      ];
+    }
   {
     path = ../user/shell/bash.nix;
     profiles = [

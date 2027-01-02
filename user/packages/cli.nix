@@ -4,7 +4,6 @@
     bat
     curl
     ffmpegthumbnailer
-    fzf
     glib
     htop
     icu
@@ -20,6 +19,5 @@
     wl-clipboard
     yazi
     zip
-    zoxide
   ];
 }

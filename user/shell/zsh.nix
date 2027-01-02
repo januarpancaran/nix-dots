@@ -73,9 +73,6 @@
       if command -v fastfetch &>/dev/null; then
         fastfetch
       fi
-
-      source <(fzf --zsh)
-      eval "$(zoxide init zsh)"
     '';
   };
 }

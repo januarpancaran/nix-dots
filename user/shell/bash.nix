@@ -52,9 +52,6 @@
       if command -v fastfetch &>/dev/null; then
         fastfetch
       fi
-
-      eval "$(fzf --bash)"
-      eval "$(zoxide init bash)"
     '';
   };
 }
