@@ -35,6 +35,13 @@
     profiles = [ "laptop" ];
   }
   {
+      path = ../user/app/fastfetch;
+      profiles = [
+        "laptop"
+        "wsl"
+      ];
+    }
+  {
     path = ../user/app/git;
     profiles = [
       "laptop"
@@ -69,6 +76,13 @@
     profiles = [ "laptop" ];
   }
   {
+      path = ../user/app/starship;
+      profiles = [
+        "laptop"
+        "wsl"
+      ];
+    }
+  {
     path = ../user/app/terminal/ghostty.nix;
     profiles = [ "laptop" ];
   }
@@ -89,20 +103,6 @@
   }
   {
     path = ../user/shell/bash.nix;
-    profiles = [
-      "laptop"
-      "wsl"
-    ];
-  }
-  {
-    path = ../user/shell/shell-utils/fastfetch.nix;
-    profiles = [
-      "laptop"
-      "wsl"
-    ];
-  }
-  {
-    path = ../user/shell/shell-utils/starship.nix;
     profiles = [
       "laptop"
       "wsl"
