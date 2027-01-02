@@ -2,6 +2,7 @@
   lib,
   pkgs,
   systemSettings,
+  userSettings,
   ...
 }:
 lib.mkIf systemSettings.enableContainers {
@@ -10,6 +11,8 @@ lib.mkIf systemSettings.enableContainers {
     podman-tui
     podman-compose
   ];
+
+  users.users.${userSettings.username}.extraGroups = [ "podman" ];
 
   virtualisation = {
     containers = {

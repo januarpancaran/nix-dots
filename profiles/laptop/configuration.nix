@@ -56,7 +56,6 @@
         "video"
         "audio"
         "networkmanager"
-        "podman"
       ];
       shell = if userSettings.defaultShell == "bash" then pkgs.bashInteractive else pkgs.zsh;
     };
