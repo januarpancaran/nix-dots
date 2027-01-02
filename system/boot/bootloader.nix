@@ -23,6 +23,8 @@
 
       limine = {
         enable = lib.mkDefault (systemSettings.bootloader == "limine");
+        enableEditor = false;
+        enableNg = true;
         efiSupport = true;
         maxGenerations = 5;
         secureBoot.enable = true;
